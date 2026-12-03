@@ -82,7 +82,7 @@
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --t-h1: clamp(2.25rem, 1.35rem + 2.8vw, 3.75rem);
+  --t-h1: clamp(1.95rem, 1.3rem + 2.6vw, 3.75rem);
   --t-h2: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
   --t-h3: clamp(1.15rem, 1.05rem + .4vw, 1.375rem);
   --t-body: 1rem;
@@ -175,13 +175,14 @@ code, kbd, pre { font-family: var(--mono); }
 .head.center { margin-inline: auto; }
 .eyebrow-pill {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 5px 12px; border-radius: 999px;
+  max-width: 100%;
+  padding: 6px 12px; border-radius: 999px;
   background: var(--accent-wash); border: 1px solid var(--accent-line);
-  color: var(--accent); font: 600 0.75rem/1 var(--mono);
+  color: var(--accent); font: 600 0.75rem/1.35 var(--mono);
   letter-spacing: 0.04em; text-transform: uppercase;
   margin-bottom: var(--s4);
 }
-.eyebrow-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.eyebrow-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
 .cmd {
   display: inline-flex; align-items: center; gap: var(--s2);
   color: var(--accent); font: 600 var(--t-micro)/1 var(--mono);
@@ -274,8 +275,9 @@ code, kbd, pre { font-family: var(--mono); }
 /* --------------------------------------------------------------- Hero --- */
 .hero { position: relative; padding-block: clamp(48px, 7vw, 88px) clamp(48px, 6vw, 72px); overflow: hidden; }
 .hero-split {
-  display: grid; gap: clamp(32px, 5vw, 56px); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 56px); align-items: center;
 }
+.hero-split > * { min-width: 0; }
 @media (min-width: 960px) {
   .hero-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
 }
@@ -319,6 +321,8 @@ code, kbd, pre { font-family: var(--mono); }
   background: var(--bg-sunken); text-decoration: none;
   transition: border-color var(--fast), background var(--fast);
 }
+.hero-panel-item > div { min-width: 0; }
+@media (max-width: 479px) { .hero-panel-item { flex-wrap: wrap; } }
 .hero-panel-item:hover { border-color: var(--accent-line); background: var(--bg-hover); }
 .hero-panel-item strong { display: block; font-size: 0.9375rem; color: var(--text); }
 .hero-panel-item span { display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
