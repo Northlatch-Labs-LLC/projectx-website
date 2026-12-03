@@ -773,10 +773,10 @@
   /* ------------------------------------------------------------------ */
   var TRACKS = {
     sentinel: {
-      title: "Northlatch Sentinel — 72h Audit ($1,500)",
-      body: "Verify domain ownership via DNS TXT and signed Rules of Engagement, then receive verified HTTP PoC receipts, an Executive PDF, SOC 2 / OWASP mapping, SHA-256 verification bundle, and 1 free retest pass within 72 hours (or upgrade to Continuous PTaaS from $1,490/mo).",
+      title: "Northlatch Sentinel — 72h Audit & PTaaS",
+      body: "Verify domain ownership via DNS TXT and signed Rules of Engagement, then receive verified HTTP PoC receipts, an Executive PDF, SOC 2 / OWASP mapping, SHA-256 verification bundle, and 1 free retest pass within 72 hours (with seamless upgrade to Continuous PTaaS; pricing shared immediately upon inquiry).",
       sla: "72-Hour Audit / 1-Day Scope",
-      mode: "$1,500 Audit · $1,490/mo+",
+      mode: "Quoted upon inquiry",
       cta: "Book Sentinel Audit",
       href: "https://northlatch.tech/contact#topic-sentinel"
     },
@@ -797,10 +797,10 @@
       href: "https://northlatch.tech/contact#topic-kestrel"
     },
     verify: {
-      title: "ProtocolX Verify First Report ($1,000)",
-      body: "Receive a turnkey pre-launch verification report and tamper-evident proof bundle for your Sui Move smart contracts, or roll out continuous checks across your repositories for $149/repo/month.",
+      title: "ProtocolX Verify First Report",
+      body: "Receive a turnkey pre-launch verification report and tamper-evident proof bundle for your Sui Move smart contracts, or roll out continuous checks across your repositories. Pricing is shared directly upon inquiry.",
       sla: "Turnkey Bundle",
-      mode: "$1,000 Fixed / $149 mo",
+      mode: "Quoted upon inquiry",
       cta: "Order First Report",
       href: "https://northlatch.tech/contact#topic-verify"
     }
