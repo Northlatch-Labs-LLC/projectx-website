@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductGrid from '../components/ProductGrid.astro';
-import { SITE, PRODUCTS, SOLUTION_MATCHES, ONBOARDING_PATHS, FAQS } from '../data/site.ts';
+import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data/site.ts';
 ---
 
 <Layout
@@ -179,28 +179,28 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, ONBOARDING_PATHS, FAQS } from '../dat
     </div>
   </section>
 
-  <!-- How to Become a Customer -->
+  <!-- Three Reasons Why You Need Northlatch Now -->
   <section class="section" id="get-started">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Customer Onboarding</p>
-        <h2>Three clear ways to become a customer.</h2>
-        <p>Start self-serve in minutes, book a turnkey First Report or pilot, or engage our engineering team for commercial licensing and custom builds.</p>
+        <p class="cmd">Why Act Now</p>
+        <h2>Three reasons your team needs Northlatch now.</h2>
+        <p>Shipping velocity has outpaced annual pentests, scattered AI chat tools, and fragile single-vendor stacks. Closing those gaps today protects revenue, uptime, and customer trust.</p>
       </div>
 
       <div class="onboard-grid">
-        {ONBOARDING_PATHS.map((path) => (
+        {WHY_NOW_REASONS.map((reason) => (
           <article class="onboard-card" data-reveal>
             <div class="onboard-head">
-              <span class="onboard-step">{path.step} &middot; {path.track}</span>
-              <span class="onboard-time">{path.time}</span>
+              <span class="onboard-step">{reason.step} &middot; {reason.track}</span>
+              <span class="onboard-time">{reason.time}</span>
             </div>
-            <h3>{path.title}</h3>
-            <p class="desc">{path.description}</p>
+            <h3>{reason.title}</h3>
+            <p class="desc">{reason.description}</p>
             <ul class="onboard-steps">
-              {path.steps.map((s) => <li>{s}</li>)}
+              {reason.steps.map((s) => <li>{s}</li>)}
             </ul>
-            <a class="btn btn-outline btn-block" href={path.ctaHref}>{path.ctaLabel} &rarr;</a>
+            <a class="btn btn-outline btn-block" href={reason.ctaHref}>{reason.ctaLabel} &rarr;</a>
           </article>
         ))}
       </div>

@@ -576,6 +576,54 @@ export const IN_LAB = [
   },
 ];
 
+export const WHY_NOW_REASONS = [
+  {
+    step: '01',
+    track: 'Security & Deal Velocity',
+    title: 'Close real attack paths before attackers or enterprise buyers find them',
+    time: '72-Hour Proof',
+    description:
+      'Every weekly release creates fresh API, auth, and contract surface that annual point-in-time pentests miss and noisy scanners fail to verify.',
+    steps: [
+      'Prove real exploitability in 72 hours with captured HTTP PoCs instead of waiting weeks for static PDFs.',
+      'Unblock enterprise security questionnaires and SOC 2 audits with verifiable SHA-256 bundles and automatic patch retesting.',
+      'Protect Sui Move releases on every pull request with ProtocolX Verify CI gates and Move security detectors.',
+    ],
+    ctaLabel: 'Book a 72h Sentinel Audit',
+    ctaHref: '/contact#topic-sentinel',
+  },
+  {
+    step: '02',
+    track: 'Governed AI Operations',
+    title: 'Stop leaking data across ungoverned AI chats and single-vendor APIs',
+    time: 'Zero Lock-In',
+    description:
+      'Teams pasting company or patient data into unmonitored tools risk exposure, outages, and runaway complexity across models.',
+    steps: [
+      'Replace ad-hoc prompts with Synappse role permissions, Hivex T0–T3 human approval gates, and append-only audit ledgers.',
+      'Eliminate single-provider outages via AI Gateways & Routers spanning 44 providers and 111 models with automatic failover.',
+      'Keep sensitive legal, engineering, and clinical workflows offline on Mac with Kestrel AI Engine and Kestrel Surgical.',
+    ],
+    ctaLabel: 'Explore AI & Local Systems',
+    ctaHref: '/#solutions',
+  },
+  {
+    step: '03',
+    track: 'Ownership & Speed',
+    title: 'Ship on verifiable infrastructure today instead of burning quarters on glue code',
+    time: '1-Day Scope',
+    description:
+      'Building internal DevOps, autonomous harnesses, or provable promotion rails from scratch slows shipping when market windows are open now.',
+    steps: [
+      'Deploy apps, coding workflows, and creator or giveaway mechanics live on GridFrames PaaS, Xlaunch, Weir, and ProtocolX.',
+      'Inspect open-core repositories and Sui mainnet contracts before committing to a single closed dependency.',
+      'Work directly with our principal engineers and receive a fixed scope, quote, and delivery timeline within one business day.',
+    ],
+    ctaLabel: 'Talk to Northlatch Labs',
+    ctaHref: '/contact#topic-sales',
+  },
+];
+
 export const ONBOARDING_PATHS = [
   {
     step: '01',
