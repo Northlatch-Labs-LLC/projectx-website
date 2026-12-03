@@ -60,17 +60,6 @@
   ],
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "projectxprotocol\\.dev"
-        }
-      ],
-      "destination": "https://northlatch.tech/$1",
-      "statusCode": 308
-    },
-    {
       "source": "/names",
       "destination": "https://northlatch.tech/more",
       "statusCode": 308

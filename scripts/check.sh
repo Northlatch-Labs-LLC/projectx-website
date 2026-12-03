@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Local check for the site. The site is the Astro app in webapp/, built to
-# webapp/dist and served by Vercel from northlatch.tech (projectxprotocol.dev
-# 308-redirects to it). The build is the first gate: Astro fails on dead
+# Local check for the site. The storefront is the Astro app in webapp/, built to
+# webapp/dist and served by Vercel from northlatch.tech. projectxprotocol.dev is a
+# separate static site in dev-site/ (its own Vercel project and vercel.json). The
+# build is the first gate: Astro fails on dead
 # internal links, and its postbuild regenerates llms.txt/llms-full.txt with a
 # route-set check that fails on missing or phantom pages. Everything after the
 # build checks the artifact that actually ships.
@@ -33,9 +34,11 @@ fi
 for pattern in '"outputDirectory": "webapp/dist"' 'Content-Security-Policy' 'woff2' 'css|js|svg|png' 'northlatch.tech'; do
   grep -q "$pattern" vercel.json || { printf 'missing in vercel.json: %s\n' "$pattern"; fail "deploy config"; }
 done
-# The legacy domain must redirect to the apex, at the host level (previews exempt):
-grep -q '"type": "host"' vercel.json && grep -q 'projectxprotocol' vercel.json \
-  || { printf 'missing the .dev host-conditioned redirect\n'; fail "deploy config"; }
+# projectxprotocol.dev is served by dev-site/, which must keep its own config: the www
+# host redirect, legacy paths forwarded to the storefront, and a strict CSP.
+for pattern in 'www\\\\.projectxprotocol' 'https://northlatch.tech/\$1' 'Content-Security-Policy'; do
+  grep -q "$pattern" dev-site/vercel.json || { printf 'missing in dev-site/vercel.json: %s\n' "$pattern"; fail "deploy config"; }
+done
 # The form is first-party: the readdy allowance must never return.
 if grep -q 'readdy' vercel.json; then
   printf 'the readdy CSP allowance is back in vercel.json\n'
