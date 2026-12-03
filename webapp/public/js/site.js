@@ -148,6 +148,22 @@
     });
   }
 
+  /* ------------------------------------------------------ cookie notice */
+  function cookieNotice() {
+    var bar = $("#cookie-bar");
+    var btn = $("#cookie-accept");
+    if (!bar || !btn) return;
+    var KEY = "nl_cookie_notice";
+    var seen = false;
+    try { seen = localStorage.getItem(KEY) === "1"; } catch (e) { seen = false; }
+    if (seen) return;
+    bar.hidden = false;
+    btn.addEventListener("click", function () {
+      try { localStorage.setItem(KEY, "1"); } catch (e) { /* ignore */ }
+      bar.hidden = true;
+    });
+  }
+
   function boot() {
     reveal();
     copyButtons();
@@ -155,6 +171,7 @@
     solutionMatcher();
     feeCalculator();
     year();
+    cookieNotice();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

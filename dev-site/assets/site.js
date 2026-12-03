@@ -979,8 +979,29 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   window.addEventListener("load", relayout);
 
+  /* ------------------------------------------------------------------ */
+  /* Cookie & functional storage notice                                  */
+  /* ------------------------------------------------------------------ */
+  function initCookieNotice() {
+    var bar = $("#cookie-bar");
+    var btn = $("#cookie-accept");
+    if (!bar || !btn) return;
+    var KEY = "nl-cookie-notice";
+    var seen = false;
+    try { seen = localStorage.getItem(KEY) === "1"; } catch (e) { seen = false; }
+    if (seen) return;
+    bar.hidden = false;
+    btn.addEventListener("click", function () {
+      try { localStorage.setItem(KEY, "1"); } catch (e) { /* ignore */ }
+      bar.hidden = true;
+    });
+  }
+
   setupProcess();
   moveFilterPill();
   updateScroll();
-  runIntro(startReveals);
+  runIntro(function () {
+    startReveals();
+    initCookieNotice();
+  });
 })();

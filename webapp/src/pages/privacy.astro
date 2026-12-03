@@ -11,7 +11,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="wrap wrap-narrow">
       <p class="cmd">Governance</p>
       <h1>Privacy Policy</h1>
-      <p class="lede">What information we collect, how our contact inquiry endpoint operates, and how to request access or deletion.</p>
+      <p class="lede">What information we collect, how cookies and browser storage work, how our contact form operates, and how to request access or deletion.</p>
     </div>
   </section>
 
@@ -38,12 +38,22 @@ import Layout from '../layouts/Layout.astro';
           <p>We rely on Stripe for payment processing, Resend for transactional email (the contact form's sole external hop), and AWS us-east-1 alongside Vercel for hosting infrastructure. None receive more data than required to operate.</p>
         </div>
 
+        <div class="doc-section" id="cookies">
+          <h2>Cookies &amp; Browser Storage</h2>
+          <p><code>northlatch.tech</code> and <code>projectxprotocol.dev</code> set <strong>zero</strong> analytics, advertising, behavioral profiling, or third-party tracking cookies. Web fonts are self-hosted on each site so visitor IP addresses are never sent to external font CDNs.</p>
+          <ul>
+            <li><strong>Notice dismissal (<code>localStorage</code>)</strong>: Stores <code>nl_cookie_notice</code> on <code>northlatch.tech</code> and <code>nl-cookie-notice</code> on <code>projectxprotocol.dev</code> strictly to remember that you dismissed the cookie notice bar.</li>
+            <li><strong>Display preferences (<code>localStorage</code> / <code>sessionStorage</code>)</strong>: <code>projectxprotocol.dev</code> stores <code>nl-theme</code> in <code>localStorage</code> when you toggle light/dark mode and <code>nl-intro</code> in <code>sessionStorage</code> to skip replaying the opening curtain in the same browser tab. None of these entries are sent to our servers.</li>
+            <li><strong>Authenticated product apps</strong>: Separate signed-in web applications (<code>gridframes.app</code>, <code>synappse.work</code>, <code>weir.social</code>) set strictly necessary session and CSRF security cookies when you sign in, governed by each application&rsquo;s session controls.</li>
+          </ul>
+        </div>
+
         <div class="doc-section">
           <h2>Data Retention &amp; Your Rights</h2>
           <p>Account records are kept while your account remains active and deleted within 30 days of closure, except where retention is required for tax compliance. You may request access, export, or deletion at any time by emailing <a href="mailto:privacy@projectxprotocol.dev" class="accent">privacy@projectxprotocol.dev</a>.</p>
         </div>
 
-        <div class="doc-meta">Last updated 2026-11-25 &middot; Northlatch Labs LLC</div>
+        <div class="doc-meta">Last updated 2026-12-02 &middot; Northlatch Labs LLC</div>
       </div>
     </div>
   </section>

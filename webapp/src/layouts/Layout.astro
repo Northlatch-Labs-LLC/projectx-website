@@ -167,6 +167,7 @@ const fullTitle = path === '/' ? `${SITE.name} — ${SITE.tagline}` : `${title} 
             <a href="https://projectxprotocol.dev">Founder Card (.dev) &#8599;</a>
             <a href="/security">Security Policy</a>
             <a href="/privacy">Privacy Policy</a>
+            <a href="/privacy#cookies">Cookie Notice</a>
             <a href="/terms">Terms of Service</a>
             <a href="/disclaimer">Disclaimer</a>
           </nav>
@@ -179,5 +180,13 @@ const fullTitle = path === '/' ? `${SITE.name} — ${SITE.tagline}` : `${title} 
       </div>
     </div>
   </footer>
+
+  <aside class="cookie-bar" id="cookie-bar" role="region" aria-label="Cookie and storage notice" hidden>
+    <p>
+      <strong>No analytics or tracking cookies.</strong> Strictly functional browser storage only.
+      <a href="/privacy#cookies">Cookie notice</a>
+    </p>
+    <button class="btn btn-primary btn-sm" type="button" id="cookie-accept">Got it</button>
+  </aside>
 </body>
 </html>

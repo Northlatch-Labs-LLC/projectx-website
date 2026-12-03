@@ -1627,6 +1627,52 @@ dialog[open]::backdrop { animation: fade-in .4s var(--ease); }
 .toast::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- Cookie Notice ---------- */
+.cookie-bar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 62;
+  max-width: 620px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 12px 11px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow);
+}
+.cookie-bar p {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.cookie-bar strong { color: var(--text); font-weight: 600; }
+.cookie-bar a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.cookie-bar .btn { flex: none; }
+@media (max-width: 620px) {
+  .cookie-bar {
+    border-radius: 18px;
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .cookie-bar .btn { width: 100%; }
+}
+
 /* ---------- Intro curtain ---------- */
 .intro {
   position: fixed;
