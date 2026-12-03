@@ -665,7 +665,7 @@
   var CATS = {
     ai: "AI Teams, Cloud & Routing",
     local: "Private On-Device & Clinical AI",
-    social: "Social, Promotions & Security"
+    social: "Security, Social & Promotions"
   };
   var pd = $("#product-dialog");
   var pdBody = $(".pd-body", pd);
@@ -772,6 +772,14 @@
   /* Engagement configurator                                             */
   /* ------------------------------------------------------------------ */
   var TRACKS = {
+    sentinel: {
+      title: "Northlatch Sentinel — 72h Audit ($1,500)",
+      body: "Verify domain ownership via DNS TXT and signed Rules of Engagement, then receive verified HTTP PoC receipts, an Executive PDF, SOC 2 / OWASP mapping, SHA-256 verification bundle, and 1 free retest pass within 72 hours (or upgrade to Continuous PTaaS from $1,490/mo).",
+      sla: "72-Hour Audit / 1-Day Scope",
+      mode: "$1,500 Audit · $1,490/mo+",
+      cta: "Book Sentinel Audit",
+      href: "https://northlatch.tech/contact#topic-sentinel"
+    },
     custom: {
       title: "Bespoke AI, Cloud or Web3 Build",
       body: "Work directly with me—no middlemen or bloated agency retainers. Share your business goal in plain language and receive a clear scope, fixed pricing, and delivery schedule within one business day.",

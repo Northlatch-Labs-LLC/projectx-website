@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site.ts';
+---
+
+<Layout
+  title="Northlatch Sentinel — Autonomous Penetration Testing"
+  path="/sentinel"
+  description="Continuous autonomous penetration testing backed by captured HTTP request/response proof, frozen egress controls, automated fix retesting, and SHA-256 verification bundles. 72-hour audits from $1,500 and Continuous PTaaS from $1,490/mo."
+>
+  <section class="page-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow-pill"><i></i>Flagship Cybersecurity Platform &middot; v0.4.0 Live</span>
+        <h1>Autonomous penetration testing that keeps its receipts.</h1>
+        <p class="for">Evidence-backed offensive security for SaaS, fintech, Web3, and AI companies</p>
+        <p class="lede">
+          Legacy pentest firms charge $15,000+ and take weeks to deliver a static PDF; automated vulnerability scanners flood your engineers with unverified noise. <strong>Northlatch Sentinel</strong> plans multi-step attack chains, captures the exact HTTP traffic that proves each vulnerability, and automatically retests every fix after you ship.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/contact#topic-sentinel">
+            <span>Book $1,500 72h Audit</span>
+            <svg><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#tiers">See Pricing &amp; Tiers</a>
+        </div>
+        <div class="hero-trust">
+          <span><svg><use href="#i-check"/></svg>Verified HTTP request/response PoCs</span>
+          <span><svg><use href="#i-check"/></svg>DNS-TXT + signed RoE gating</span>
+          <span><svg><use href="#i-check"/></svg>Automated fix retesting</span>
+        </div>
+      </div>
+
+      <figure class="markfig">
+        <div class="markfield" data-mark="hero" data-mark-seq="mark,verify" role="img" aria-label="Animated geometric blocks representing Northlatch Sentinel graph verification."></div>
+      </figure>
+    </div>
+
+    <div class="wrap" style="margin-top:clamp(36px,5vw,56px)">
+      <div class="run" data-reveal>
+        <div class="winbar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Sample Finding Receipt &middot; sentinel v0.4.0 (illustrative)</span>
+          <span class="right">poe &middot; verified</span>
+        </div>
+        <div class="rows">
+          <div class="row"><span class="k">scope.gate</span><span class="d"><b style="color:var(--text);font-weight:600">frozen egress</b> &mdash; DNS-TXT verified target + signed RoE; <code>task_egress_freeze</code> enforced by HMAC proxy</span><span class="pass">[ LOCKED ]</span></div>
+          <div class="row"><span class="k">graph.node</span><span class="d"><b style="color:var(--text);font-weight:600">dual-graph anchor</b> &mdash; <code>goal &rarr; intent &rarr; fact &rarr; finding</code> bound to <code>api.client-app.example/v1/org</code></span><span class="pass">[ LINKED ]</span></div>
+          <div class="row"><span class="k">evidence</span><span class="d"><b style="color:var(--text);font-weight:600">verbatim HTTP quote</b> &mdash; MITM proxy capture confirms cross-tenant object read before human redaction</span><span class="pass">[ PROVEN ]</span></div>
+          <div class="row"><span class="k">retester</span><span class="d"><b style="color:var(--text);font-weight:600">patch verified</b> &mdash; Automated retester replayed exact request post-fix (<code>403 Forbidden</code>, original receipt kept)</span><span class="pass">[ FIXED ]</span></div>
+          <div class="row"><span class="k">attest</span><span class="d"><b style="color:var(--text);font-weight:600">proof packager</b> &mdash; Executive PDF, SOC 2 / OWASP mapping &amp; portable SHA-256 verification bundle</span><span class="pass">[ SIGNED ]</span></div>
+        </div>
+        <div class="meta">
+          <div><span>engine</span><span>sentinel v0.4.0 &middot; AGPL-3.0 core</span></div>
+          <div><span>egress</span><span class="pass">STRICT ALLOWLIST</span></div>
+          <div><span>scheduler</span><span>recurring estate scans</span></div>
+          <div><span>turnaround</span><span>72 hours (Audit)</span></div>
+        </div>
+      </div>
+      <p class="note-mono">Every finding includes verbatim HTTP evidence (redacted for secrets) plus one-click automated retesting when your team patches.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="cmd">Why Security Buyers Choose Sentinel</p>
+        <h2>Proof your engineers and auditors can verify independently.</h2>
+        <p>Sentinel combines goal-driven multi-agent exploration with deterministic safety controls so every test stays inside authorized bounds.</p>
+      </div>
+
+      <div class="principles">
+        <div class="card" data-reveal>
+          <span class="n">01 / RECEIPT-BACKED FINDINGS</span>
+          <h3>No unverified scanner noise</h3>
+          <p>Sentinel runs a recording MITM proxy and authenticated browser extension alongside its planner/worker loop. Findings are only marked verified when backed by captured traffic and verbatim response quotes.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="n">02 / HARDENED AUTONOMY</span>
+          <h3>Strict scope &amp; egress brakes</h3>
+          <p>Every engagement requires DNS-TXT ownership verification plus a signed Rules of Engagement. Frozen scope snapshots, HMAC proxy auth, destructive-command deny floors, and rate-governed noise profiles protect production uptime.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="n">03 / CONTINUOUS RETESTING</span>
+          <h3>Built for live release velocity</h3>
+          <p>Recurring company-scoped estate-scan schedules detect drift on every deploy, while the dedicated <code>retester</code> agent re-runs patched findings to produce timestamped fix verification for auditors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tiers">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="cmd">Engagement Tiers &amp; Pricing</p>
+        <h2>Start with a 72-hour audit. Scale to continuous assurance.</h2>
+        <p>Start fast on a corporate card to unblock enterprise security questionnaires, or lock in ongoing scheduled coverage with human-reviewed escalation.</p>
+      </div>
+
+      <div class="pgrid" role="list">
+        <article class="pcard" role="listitem" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">Tier 0 &middot; Fast Wedge</span>
+            <span class="pcard-status"><i></i>72-Hour Delivery</span>
+          </div>
+          <h3 class="pcard-title">72-Hour Exposure Audit</h3>
+          <p class="pcard-headline">$1,500 one-time &middot; 100% credited to annual Continuous</p>
+          <p class="pcard-summary">Scoped offensive assessment for teams preparing for launch, investor diligence, or an enterprise vendor security questionnaire.</p>
+          <ul class="pcard-list">
+            <li>1 root domain + up to 15 critical endpoints</li>
+            <li>Human-reviewed verified findings with HTTP PoC receipts</li>
+            <li>Executive PDF report + SHA-256 verification bundle</li>
+            <li>30-minute engineering readout + 1 free retest pass</li>
+          </ul>
+          <div class="pcard-pricing">
+            <strong>$1,500 fixed</strong>
+            <span>100% credited if upgrading within 14 days</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="/contact#topic-sentinel">
+              <span>Book $1,500 72h Audit</span>
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="pcard" role="listitem" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">Tier 1 &middot; Core MRR</span>
+            <span class="pcard-status"><i></i>Continuous PTaaS</span>
+          </div>
+          <h3 class="pcard-title">Sentinel Continuous &mdash; Growth</h3>
+          <p class="pcard-headline">$1,490 / month &middot; or $14,900 / year</p>
+          <p class="pcard-summary">Automated recurring security testing for B2B SaaS teams maintaining SOC 2, ISO 27001, or enterprise customer trust.</p>
+          <ul class="pcard-list">
+            <li>Weekly or bi-weekly scheduled estate scans (v0.4.0 scheduler)</li>
+            <li>Up to 3 root domains &amp; 35 endpoints + authenticated session testing</li>
+            <li>Unlimited automated fix retests via Sentinel retester</li>
+            <li>Signed Letter of Attestation + OWASP / SOC 2 control mapping</li>
+          </ul>
+          <div class="pcard-pricing">
+            <strong>$1,490 / mo</strong>
+            <span>Annual option: $14,900 / yr (2 months free)</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="/contact#topic-sentinel">
+              <span>Start Growth Coverage</span>
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="pcard" role="listitem" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">Tier 2 &middot; High-Scale</span>
+            <span class="pcard-status"><i></i>Isolated Pod</span>
+          </div>
+          <h3 class="pcard-title">Sentinel Continuous &mdash; Scale</h3>
+          <p class="pcard-headline">$3,900 / month &middot; or $39,000 / year</p>
+          <p class="pcard-summary">Dedicated single-tenant Sentinel instance for multi-product fintech, SaaS, AI applications, and high-velocity engineering orgs.</p>
+          <ul class="pcard-list">
+            <li>Dedicated isolated Sentinel operator node on GridFrames PaaS</li>
+            <li>Up to 15 root domains + custom API, Web3 &amp; LLM-endpoint playbooks</li>
+            <li>Slack, Linear, GitHub &amp; Jira finding sync + 24h critical triage SLA</li>
+            <li>Quarterly auditor-ready Executive Security Assessment</li>
+          </ul>
+          <div class="pcard-pricing">
+            <strong>$3,900 / mo</strong>
+            <span>Annual option: $39,000 / yr &middot; dedicated pod</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="/contact#topic-sentinel">
+              <span>Request Scale Deployment</span>
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="pcard" role="listitem" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">Tier 3 &middot; Regulated / On-Prem</span>
+            <span class="pcard-status"><i></i>Zero Data Egress</span>
+          </div>
+          <h3 class="pcard-title">Sentinel Private Appliance</h3>
+          <p class="pcard-headline">$48,000&ndash;$96,000 / year &middot; + $10,000 onboarding</p>
+          <p class="pcard-summary">Customer-hosted VPC or air-gapped appliance for healthcare, defense, and financial organizations with strict data-residency mandates.</p>
+          <ul class="pcard-list">
+            <li>Runs strictly inside your VPC or on-prem hardware cluster</li>
+            <li>Pairs with Kestrel local inference or private Bedrock/Azure endpoints</li>
+            <li>SSO/RBAC proxy, custom compliance mappings &amp; restore-verified backups</li>
+            <li>Dedicated engineering SLA &amp; bespoke red-team rulepacks</li>
+          </ul>
+          <div class="pcard-pricing">
+            <strong>$48k&ndash;$96k / yr</strong>
+            <span>Custom security &amp; procurement review</span>
+          </div>
+          <div class="pcard-actions">
+            <a class="btn btn-outline btn-sm" href="/contact#topic-sentinel">
+              <span>Scope Private Appliance</span>
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap twocol">
+      <div class="card" data-reveal>
+        <p class="cmd">Transparent Open-Core Engine</p>
+        <h3 style="margin-bottom:10px">Built on inspectable AGPL-3.0 foundations</h3>
+        <p class="muted">
+          The Northlatch Sentinel scanning engine (v0.4.0, forked from ARTEX with full upstream attribution preserved) is openly auditable under GNU AGPL-3.0. Security teams can inspect every safety guard, deny floor, and proxy rule before onboarding, while Northlatch operates isolated client instances, compliance report packaging, SHA-256 attestation bundles, and proprietary vertical attack playbooks.
+        </p>
+      </div>
+      <div class="card" data-reveal>
+        <p class="cmd">Authorization First</p>
+        <h3 style="margin-bottom:10px">Zero scanning before proof of ownership</h3>
+        <p class="muted">
+          No scan begins until your team verifies domain control via DNS TXT record (<code>_northlatch-verify</code>) and approves a signed Rules of Engagement specifying allowed hosts, excluded paths, testing windows, and maximum request rate under Sentinel&rsquo;s noise governor.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <div class="head center" data-reveal>
+        <p class="cmd">Sentinel FAQ</p>
+        <h2>Questions before starting an audit.</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>How fast can we kick off a $1,500 72-Hour Exposure Audit?</summary>
+          <p>Same day. Once you submit your target domain and sign our 1-page Rules of Engagement with DNS-TXT verification, our operator configures your isolated Sentinel scope and delivers your Executive PDF + SHA-256 Proof Bundle within 72 hours.</p>
+        </details>
+        <details>
+          <summary>How does the 100% audit credit work if we upgrade?</summary>
+          <p>If you upgrade from a $1,500 Exposure Audit to an annual Sentinel Continuous Growth ($14,900/yr) or Scale ($39,000/yr) plan within 14 days of report delivery, 100% of your $1,500 audit fee is credited toward the first year.</p>
+        </details>
+        <details>
+          <summary>Will autonomous scanning overwhelm or crash our production servers?</summary>
+          <p>No. Sentinel enforces a shared token-bucket noise governor (quiet / balanced / aggressive profiles), concurrency limits, 429/503 automatic backoff, frozen allowlisted egress targets, and a compiled safety deny floor so out-of-scope or destructive actions are blocked at the runtime level.</p>
+        </details>
+        <details>
+          <summary>Are the findings accepted by SOC 2 / ISO 27001 auditors and enterprise buyers?</summary>
+          <p>Yes. Every deliverable pairs human-reviewed findings and verbatim HTTP proof with an Executive Summary, OWASP Top 10 / SOC 2 mapping, Letter of Attestation, and automated fix-retest confirmation.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <div>
+          <h2>Ready to see real, receipt-backed findings on your app in 72 hours?</h2>
+          <p>Book a $1,500 Exposure Audit or talk directly with our principal engineering team to scope Continuous PTaaS for your organization.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary" href="/contact#topic-sentinel">Book $1,500 72h Audit</a>
+          <a class="btn btn-ghost" href="/verify">Test Proof Verifier</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <p class="others">Explore more security &amp; products: <a href="/verify">ProtocolX Verify (CI)</a><a href="/on-chain">Mainnet Proof</a><a href="/contact#topic-sentinel">Book Sentinel Audit</a><a href="/start">Onboarding Guide</a></p>
+    </div>
+  </section>
+</Layout>
