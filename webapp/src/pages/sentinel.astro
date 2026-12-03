@@ -9,20 +9,22 @@ import { SITE } from '../data/site.ts';
   description="Continuous autonomous penetration testing backed by captured HTTP request/response proof, frozen egress controls, automated fix retesting, and SHA-256 verification bundles. Delivered via 72-hour Exposure Audits, Continuous PTaaS, and Private Appliances — scoped and quoted upon inquiry."
 >
   <section class="page-hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow-pill"><i></i>Flagship Cybersecurity Platform &middot; v0.4.0 Live</span>
-        <h1>Autonomous penetration testing that keeps its receipts.</h1>
+        <h1 data-split>Autonomous penetration testing that keeps its <em>receipts</em>.</h1>
         <p class="for">Evidence-backed offensive security for SaaS, fintech, Web3, and AI companies</p>
         <p class="lede">
           Legacy pentest firms take weeks to deliver a static PDF; automated vulnerability scanners flood your engineers with unverified noise. <strong>Northlatch Sentinel</strong> plans multi-step attack chains, captures the exact HTTP traffic that proves each vulnerability, and automatically retests every fix after you ship.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="/contact#topic-sentinel">
+          <a class="btn btn-primary" href="/contact#topic-sentinel" data-magnetic>
             <span>Book a 72h Audit</span>
             <svg><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#tiers">Explore Engagement Tiers</a>
+          <a class="btn btn-ghost" href="#tiers" data-magnetic>Explore Engagement Tiers</a>
         </div>
         <div class="hero-trust">
           <span><svg><use href="#i-check"/></svg>Verified HTTP request/response PoCs</span>
@@ -64,8 +66,8 @@ import { SITE } from '../data/site.ts';
   <section class="section">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Why Security Buyers Choose Sentinel</p>
-        <h2>Proof your engineers and auditors can verify independently.</h2>
+        <p class="cmd" data-scramble>Why Security Buyers Choose Sentinel</p>
+        <h2 data-split>Proof your engineers and auditors can <em>verify independently</em>.</h2>
         <p>Sentinel combines goal-driven multi-agent exploration with deterministic safety controls so every test stays inside authorized bounds.</p>
       </div>
 
@@ -92,8 +94,8 @@ import { SITE } from '../data/site.ts';
   <section class="section" id="tiers">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Engagement Tiers</p>
-        <h2>Start with a 72-hour audit. Scale to continuous assurance.</h2>
+        <p class="cmd" data-scramble>Engagement Tiers</p>
+        <h2 data-split>Start with a 72-hour audit. Scale to <em>continuous assurance</em>.</h2>
         <p>Start with a focused 72-hour offensive sprint to unblock enterprise security questionnaires, or lock in ongoing scheduled coverage with human-reviewed escalation. Reach out for direct commercial quoting matched to your environment.</p>
       </div>
 

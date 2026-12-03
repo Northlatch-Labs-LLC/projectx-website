@@ -5,9 +5,13 @@
    Nothing here invents an address, a download or a command. */
 (function () {
   "use strict";
-  /* loaded in <head>, before first paint: marks the page as scripted so the
-     scroll reveals can start hidden without a flash */
-  document.documentElement.classList.add("js");
+  /* loaded in <head>, before first paint: marks the page as scripted and sets theme before render */
+  var r = document.documentElement;
+  r.classList.add("js");
+  try {
+    var t = localStorage.getItem("nl-theme");
+    r.setAttribute("data-theme", t === "light" || t === "dark" ? t : "dark");
+  } catch (e) { r.setAttribute("data-theme", "dark"); }
   var raw = window.__XLAUNCH_CONFIG__ || {};
 
   function text(v) { return typeof v === "string" ? v.trim() : ""; }

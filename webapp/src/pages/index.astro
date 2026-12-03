@@ -11,20 +11,22 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
 >
   <!-- Hero -->
   <section class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-split">
       <div>
         <span class="eyebrow-pill"><i></i>Northlatch Labs &middot; Cybersecurity, Applied AI &amp; Verifiable Systems</span>
-        <h1>Autonomous penetration testing and <em>verifiable AI software</em>.</h1>
+        <h1 data-split>Autonomous penetration testing and <em>verifiable AI software</em>.</h1>
         <p class="lede">
           <strong>Northlatch Sentinel</strong> is our flagship offensive security platform delivering receipt-backed penetration testing in 72 hours and continuous PTaaS &mdash; alongside eleven independent commercial systems across AI collaboration (<strong>Synappse</strong>), cloud PaaS (<strong>GridFrames</strong>), autonomous coding (<strong>Xlaunch</strong>), private macOS AI (<strong>Kestrel</strong>), social media (<strong>weir.social</strong>), and Move CI verification (<strong>Verify</strong>).
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="/sentinel">
+          <a class="btn btn-primary" href="/sentinel" data-magnetic>
             <span>Explore Northlatch Sentinel</span>
             <svg><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#solutions">All 12 Solutions</a>
-          <a class="btn btn-quiet" href="/contact#topic-sentinel">Book a 72h Audit &rarr;</a>
+          <a class="btn btn-ghost" href="#solutions" data-magnetic>All 12 Solutions</a>
+          <a class="btn btn-quiet" href="/contact#topic-sentinel" data-magnetic>Book a 72h Audit &rarr;</a>
         </div>
         <div class="hero-trust">
           <span><svg><use href="#i-check"/></svg>Self-serve SaaS &amp; open-source apps</span>
@@ -61,19 +63,19 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
   <section class="trust-strip" aria-label="Verified operational facts">
     <div class="wrap trust-grid">
       <div class="trust-stat" data-reveal>
-        <b>12 Independent Solutions</b>
+        <b>12 Solutions</b>
         <span>Flagship Sentinel PTaaS, AI, PaaS &amp; open-source repos</span>
       </div>
       <div class="trust-stat" data-reveal>
-        <b>44 Providers &middot; 111 Models</b>
-        <span>Unified failover routing in Xlaunch Gateway</span>
+        <b>44 / 111</b>
+        <span>AI providers &amp; models routed with automatic failover</span>
       </div>
       <div class="trust-stat" data-reveal>
-        <b>5 Automated CI Gates</b>
-        <span>Re-derivable SHA-256 verification bundles</span>
+        <b>5 CI Gates</b>
+        <span>Re-derivable SHA-256 verification bundles on every PR</span>
       </div>
       <div class="trust-stat" data-reveal>
-        <b>1 Business Day</b>
+        <b>1 Day</b>
         <span>Direct engineering scope &amp; quote turnaround</span>
       </div>
     </div>
@@ -83,9 +85,9 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
   <section class="section" id="find-solution">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Solution Finder</p>
-        <h2>Which Northlatch solution fits your goal?</h2>
-        <p>Select what you want to deploy to see the matching product, transparent pricing, and direct onboarding path.</p>
+        <p class="cmd" data-scramble>Solution Finder</p>
+        <h2 data-split>Which Northlatch solution fits your <em>goal</em>?</h2>
+        <p>Select what you want to deploy to see the matching product, engagement model, and direct onboarding path.</p>
       </div>
 
       <div class="matcher" data-matcher data-reveal>
@@ -171,8 +173,8 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
   <section class="section" id="solutions">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Complete Portfolio</p>
-        <h2>Production software you can adopt today.</h2>
+        <p class="cmd" data-scramble>Complete Portfolio</p>
+        <h2 data-split>Production software you can <em>adopt today</em>.</h2>
         <p>Start self-serve on our SaaS platforms, download our open-source macOS and Go binaries from GitHub, or engage our team for commercial licensing and custom builds.</p>
       </div>
       <ProductGrid />
@@ -183,8 +185,8 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
   <section class="section" id="get-started">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Why Act Now</p>
-        <h2>Three reasons your team needs Northlatch now.</h2>
+        <p class="cmd" data-scramble>Why Act Now</p>
+        <h2 data-split>Three reasons your team needs Northlatch <em>now</em>.</h2>
         <p>Shipping velocity has outpaced annual pentests, scattered AI chat tools, and fragile single-vendor stacks. Closing those gaps today protects revenue, uptime, and customer trust.</p>
       </div>
 
@@ -200,7 +202,7 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
             <ul class="onboard-steps">
               {reason.steps.map((s) => <li>{s}</li>)}
             </ul>
-            <a class="btn btn-outline btn-block" href={reason.ctaHref}>{reason.ctaLabel} &rarr;</a>
+            <a class="btn btn-outline btn-block" href={reason.ctaHref} data-magnetic>{reason.ctaLabel} &rarr;</a>
           </article>
         ))}
       </div>
@@ -211,8 +213,8 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
   <section class="section">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Verifiable Engineering</p>
-        <h2>Why teams trust Northlatch Labs.</h2>
+        <p class="cmd" data-scramble>Verifiable Engineering</p>
+        <h2 data-split>Why teams trust <em>Northlatch Labs</em>.</h2>
         <p>Every product is backed by inspectable source repositories, mainnet contract addresses, or local-first cryptographic guarantees.</p>
       </div>
 
@@ -243,8 +245,8 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
   <section class="section">
     <div class="wrap wrap-narrow">
       <div class="head center" data-reveal>
-        <p class="cmd">Common Questions</p>
-        <h2>Answers before you start.</h2>
+        <p class="cmd" data-scramble>Common Questions</p>
+        <h2 data-split>Answers before you <em>start</em>.</h2>
       </div>
       <div class="faq" data-reveal>
         {FAQS.map((item) => (
@@ -266,11 +268,11 @@ import { SITE, PRODUCTS, SOLUTION_MATCHES, WHY_NOW_REASONS, FAQS } from '../data
           <p>Start self-serve on Synappse, Xlaunch, or ProtocolX today, or describe your requirements and receive a scoped proposal within one business day.</p>
         </div>
         <div class="cta-band-actions">
-          <a class="btn btn-primary" href="/contact">
+          <a class="btn btn-primary" href="/contact" data-magnetic>
             <span>Talk to Sales</span>
             <svg><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost" href="/start">Read Onboarding Guide</a>
+          <a class="btn btn-ghost" href="/start" data-magnetic>Read Onboarding Guide</a>
         </div>
       </div>
     </div>
