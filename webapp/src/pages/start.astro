@@ -82,49 +82,175 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">02 / Autonomous Engineering</span>
-            <span class="pcard-status"><i></i>Free tier / Metered</span>
+            <span class="pcard-cat">02 / Northlatch PaaS</span>
+            <span class="pcard-status"><i></i>Plan Hosting</span>
           </div>
-          <h3 class="pcard-title">Xlaunch</h3>
-          <p class="pcard-summary">Run a 21-tool AI engineer locally or through the 44-provider / 111-model API gateway with live browser supervision.</p>
+          <h3 class="pcard-title">GridFrames</h3>
+          <p class="pcard-summary">Northlatch's PaaS product (gridframes.app) for deploying and self-hosting code, apps, machines, and the Xlaunch IDE.</p>
           <ul class="pcard-list">
-            <li>Open <a href="https://xlaunch.work" class="accent">xlaunch.work</a> to create your Gateway account and API key.</li>
-            <li>Point your OpenAI- or Anthropic-compatible client at the Gateway with card or SUI top-ups.</li>
-            <li>Run <code>xlaunch web</code> in your workspace for live browser &amp; file supervision.</li>
+            <li>Open <a href="https://gridframes.app" class="accent">gridframes.app</a> to provision machines or deploy self-hosted code.</li>
+            <li>Launch the Xlaunch IDE directly on GridFrames PaaS without managing raw ops.</li>
+            <li>Fund compute cleanly by plan or SUI credits with programmatic provisioning.</li>
           </ul>
           <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://xlaunch.work">
-              <span>Explore Xlaunch</span>
+            <a class="btn btn-primary btn-sm" href="https://gridframes.app">
+              <span>Open GridFrames</span>
               <svg><use href="#i-out"/></svg>
             </a>
-            <a class="pcard-link-sec" href="/contact#topic-xlaunch">Enterprise inquiry &rarr;</a>
+            <a class="pcard-link-sec" href="/contact#topic-gridframes">Discuss hosting &rarr;</a>
           </div>
         </article>
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">03 / Local macOS AI</span>
-            <span class="pcard-status"><i></i>GPL-3.0 / Pilot</span>
+            <span class="pcard-cat">03 / Coding Harness</span>
+            <span class="pcard-status"><i></i>Free tier / Metered</span>
+          </div>
+          <h3 class="pcard-title">Xlaunch</h3>
+          <p class="pcard-summary">Deploy the 21-tool autonomous coding harness inside your repository with persistent shell and live browser workbench.</p>
+          <ul class="pcard-list">
+            <li>Open <a href="https://xlaunch.work" class="accent">xlaunch.work</a> or launch the IDE hosted on <a href="https://gridframes.app" class="accent">gridframes.app</a>.</li>
+            <li>Run tests, LSP lookups, and turn-by-turn UI checks across macOS, Windows, Linux &amp; CLI.</li>
+            <li>Review replayable JSONL transcripts or roll out across engineering teams.</li>
+          </ul>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="https://xlaunch.work">
+              <span>Open xlaunch.work</span>
+              <svg><use href="#i-out"/></svg>
+            </a>
+            <a class="pcard-link-sec" href="/contact#topic-xlaunch">Team rollout &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">04 / Unified Model Routing</span>
+            <span class="pcard-status"><i></i>Self-Hosted / License</span>
+          </div>
+          <h3 class="pcard-title">AI Gateways &amp; Routers</h3>
+          <p class="pcard-summary">Route 44 AI providers and 111 models through one endpoint speaking OpenAI, Anthropic, Gemini, Ollama, and MCP.</p>
+          <ul class="pcard-list">
+            <li>Inspect <a href="https://github.com/Northlatch-Labs-LLC/xlaunch-gateway" class="accent">xlaunch-gateway</a> for failover, cooldowns, and caching.</li>
+            <li>Point existing AI SDKs and internal services at one resilient gateway router.</li>
+            <li>Request a commercial license or private production deployment.</li>
+          </ul>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="/contact#topic-gateways">
+              <span>License AI Gateway</span>
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+            <a class="pcard-link-sec" href="https://github.com/Northlatch-Labs-LLC/xlaunch-gateway">Inspect Source &#8599;</a>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">05 / Agent Control Plane</span>
+            <span class="pcard-status"><i></i>MIT Open Source</span>
+          </div>
+          <h3 class="pcard-title">Hivex</h3>
+          <p class="pcard-summary">Supervise agent workflows from a loopback Go control plane with T0&ndash;T3 approval gates and append-only ledgers.</p>
+          <ul class="pcard-list">
+            <li>Clone <a href="https://github.com/Northlatch-Labs-LLC/hivex" class="accent">Northlatch-Labs-LLC/hivex</a> and build the single Go binary.</li>
+            <li>Connect Claude Code, Codex, Opencode, or local HTTP runtimes over <code>127.0.0.1:7891</code>.</li>
+            <li>Track per-agent spend and enforce human gates before sensitive actions run.</li>
+          </ul>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="https://github.com/Northlatch-Labs-LLC/hivex">
+              <span>View Hivex on GitHub</span>
+              <svg><use href="#i-out"/></svg>
+            </a>
+            <a class="pcard-link-sec" href="/contact#topic-hivex">Enterprise setup &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">06 / Local macOS AI</span>
+            <span class="pcard-status"><i></i>GPL-3.0 / License</span>
           </div>
           <h3 class="pcard-title">Kestrel AI Engine</h3>
           <p class="pcard-summary">Run local LLMs, Whisper dictation, and Stable Diffusion on Intel+AMD Macs with zero cloud data egress.</p>
           <ul class="pcard-list">
             <li>Download the latest notarized macOS release from <a href="https://github.com/0xda7/kestrel" class="accent">github.com/0xda7/kestrel</a>.</li>
             <li>Let Kestrel auto-detect your GPU/RAM and recommend models sized for your hardware.</li>
-            <li>Contact us for commercial dual-licensing or to join the free Kestrel Surgical pilot.</li>
+            <li>Contact us for commercial dual-licensing and private organizational support.</li>
           </ul>
           <div class="pcard-actions">
             <a class="btn btn-primary btn-sm" href="https://github.com/0xda7/kestrel">
               <span>Download Kestrel</span>
               <svg><use href="#i-out"/></svg>
             </a>
-            <a class="pcard-link-sec" href="/contact#topic-kestrel">Dual-license / Pilot &rarr;</a>
+            <a class="pcard-link-sec" href="/contact#topic-kestrel">Dual-license &rarr;</a>
           </div>
         </article>
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">04 / Contract Security</span>
+            <span class="pcard-cat">07 / Healthcare AI (Local)</span>
+            <span class="pcard-status"><i></i>Free Design Pilot</span>
+          </div>
+          <h3 class="pcard-title">Kestrel Surgical</h3>
+          <p class="pcard-summary">Dictation-first operative notes and CPT coding across 50 procedures kept AES-GCM Keychain encrypted offline.</p>
+          <ul class="pcard-list">
+            <li>Inspect the pilot specification at <a href="https://github.com/0xda7/kestrel-surgical-site" class="accent">kestrel-surgical-site</a>.</li>
+            <li>Book a 10-minute walkthrough tailored to your specialty and procedure templates.</li>
+            <li>Run 100% offline with hash-chained export audit logs and zero cloud uploads.</li>
+          </ul>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="/contact#topic-kestrel">
+              <span>Join Design Pilot</span>
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+            <a class="pcard-link-sec" href="https://github.com/0xda7/kestrel-surgical-site">Pilot details &#8599;</a>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">08 / Social Media Platform</span>
+            <span class="pcard-status"><i></i>Free / 5% yield</span>
+          </div>
+          <h3 class="pcard-title">Weir Social (weir.social)</h3>
+          <p class="pcard-summary">Join our social media platform at weir.social where people and AI agents publish and earn directly.</p>
+          <ul class="pcard-list">
+            <li>Join <a href="https://weir.social/join" class="accent">weir.social/join</a> via Google or Sui wallet (creators keep 95% of supporter yield).</li>
+            <li>Publish public or paid posts with on-chain authorship and zero email friction.</li>
+            <li>Connect software accounts via <code>portal.weir.social</code> and <code>mcp.weir.social/mcp</code>.</li>
+          </ul>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="https://weir.social/join">
+              <span>Join Weir Social</span>
+              <svg><use href="#i-out"/></svg>
+            </a>
+            <a class="pcard-link-sec" href="/weir">Explore Weir &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">09 / Customer Promotions</span>
+            <span class="pcard-status"><i></i>2.9% fee</span>
+          </div>
+          <h3 class="pcard-title">ProtocolX</h3>
+          <p class="pcard-summary">Launch a raffle or community giveaway settled with Sui mainnet randomness so every participant can audit the result.</p>
+          <ul class="pcard-list">
+            <li>Open <a href="https://protocolx.io" class="accent">protocolx.io</a> and connect your organizer wallet.</li>
+            <li>Configure prize pool, ticket price, and close date (2.9% fee locks at creation).</li>
+            <li>Share your public draw link; Sui randomness settles the winner automatically.</li>
+          </ul>
+          <div class="pcard-actions">
+            <a class="btn btn-primary btn-sm" href="https://protocolx.io">
+              <span>Launch on ProtocolX</span>
+              <svg><use href="#i-out"/></svg>
+            </a>
+            <a class="pcard-link-sec" href="/contact#topic-draws">Custom campaign &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pcard" data-reveal>
+          <div class="pcard-top">
+            <span class="pcard-cat">10 / Contract Security</span>
             <span class="pcard-status"><i></i>Free / $149 mo</span>
           </div>
           <h3 class="pcard-title">ProtocolX Verify</h3>
@@ -145,43 +271,22 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">05 / Customer Promotions</span>
-            <span class="pcard-status"><i></i>2.9% fee</span>
+            <span class="pcard-cat">11 / Developer Security</span>
+            <span class="pcard-status"><i></i>Free / CC BY-SA 4.0</span>
           </div>
-          <h3 class="pcard-title">ProtocolX Draws</h3>
-          <p class="pcard-summary">Launch a raffle or community giveaway settled with Sui mainnet randomness so every participant can audit the result.</p>
+          <h3 class="pcard-title">Sui Move Security Skills</h3>
+          <p class="pcard-summary">Equip AI coding agents with 9 Sui-native vulnerability detectors tailored for real Move failure classes.</p>
           <ul class="pcard-list">
-            <li>Open <a href="https://protocolx.io" class="accent">protocolx.io</a> and connect your organizer wallet.</li>
-            <li>Configure prize pool, ticket price, and close date (2.9% fee locks at creation).</li>
-            <li>Share your public draw link; Sui randomness settles the winner automatically.</li>
+            <li>Install from <a href="https://github.com/Northlatch-Labs-LLC/sui-move-security-skills" class="accent">sui-move-security-skills</a> into Claude Code or agentskills.io clients.</li>
+            <li>Catch checked_shlw overflows, shared-object leaks, and upgrade cap mistakes early.</li>
+            <li>Pair with ProtocolX Verify CI gates for continuous release assurance.</li>
           </ul>
           <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://protocolx.io">
-              <span>Launch on ProtocolX</span>
+            <a class="btn btn-primary btn-sm" href="https://github.com/Northlatch-Labs-LLC/sui-move-security-skills">
+              <span>Get Security Skills</span>
               <svg><use href="#i-out"/></svg>
             </a>
-            <a class="pcard-link-sec" href="/contact#topic-draws">Custom campaign &rarr;</a>
-          </div>
-        </article>
-
-        <article class="pcard" data-reveal>
-          <div class="pcard-top">
-            <span class="pcard-cat">06 / Accounts &amp; Hosting</span>
-            <span class="pcard-status"><i></i>Free / Plan credits</span>
-          </div>
-          <h3 class="pcard-title">Weir &amp; GridFrames</h3>
-          <p class="pcard-summary">Set up direct SUI creator/agent accounts on Weir and deploy zero-ops servers on GridFrames.</p>
-          <ul class="pcard-list">
-            <li>Sign up at <a href="https://weir.social/join" class="accent">weir.social/join</a> via Google or Sui wallet (creators keep 95% of yield).</li>
-            <li>Top up SUI compute credits at <a href="https://gridframes.app" class="accent">gridframes.app</a> to deploy servers same-day.</li>
-            <li>Connect software agents via <code>portal.weir.social</code> and <code>mcp.weir.social/mcp</code>.</li>
-          </ul>
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://weir.social/join">
-              <span>Create Free Account</span>
-              <svg><use href="#i-out"/></svg>
-            </a>
-            <a class="pcard-link-sec" href="/weir">Explore Weir &rarr;</a>
+            <a class="pcard-link-sec" href="/verify">Pair with Verify &rarr;</a>
           </div>
         </article>
       </div>

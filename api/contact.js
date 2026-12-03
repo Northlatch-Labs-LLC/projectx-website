@@ -15,7 +15,9 @@ const FROM = "Northlatch Labs site form <form@projectxprotocol.dev>";
 const TOPICS = [
   "sales",
   "synappse",
+  "gridframes",
   "xlaunch",
+  "gateways",
   "kestrel",
   "hivex",
   "verify",

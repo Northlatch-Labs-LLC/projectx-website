@@ -94,7 +94,8 @@
     var counter = $("[data-char-count]", f);
 
     /* Pre-select topic from ?topic=... query parameter or #topic-... hash */
-    if (select) {
+    function syncTopic() {
+      if (!select) return;
       var hashTopic = (window.location.hash || "").indexOf("#topic-") === 0
         ? window.location.hash.slice("#topic-".length)
         : "";
@@ -102,15 +103,17 @@
         ? (new URLSearchParams(window.location.search).get("topic") || "")
         : "";
       var chosen = queryTopic || hashTopic;
-      if (chosen) {
-        for (var i = 0; i < select.options.length; i++) {
-          if (select.options[i].value === chosen) {
-            select.value = chosen;
-            break;
-          }
+      if (!chosen) return;
+      for (var i = 0; i < select.options.length; i++) {
+        var opt = select.options[i];
+        if (opt.value === chosen || opt.id === "topic-" + chosen) {
+          select.value = opt.value;
+          break;
         }
       }
     }
+    syncTopic();
+    window.addEventListener("hashchange", syncTopic);
 
     /* Live character counter */
     if (ta && counter) {
