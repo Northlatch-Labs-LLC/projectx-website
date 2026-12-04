@@ -24,7 +24,8 @@ import { SITE } from '../data/site.ts';
             <span>Book a 72h Audit</span>
             <svg><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#tiers" data-magnetic>Explore Engagement Tiers</a>
+          <a class="btn btn-ghost" href="#sample-proof" data-magnetic>Sample Proof Pack</a>
+          <a class="btn btn-ghost" href="#tiers" data-magnetic>Engagement Tiers</a>
         </div>
         <div class="hero-trust">
           <span><svg><use href="#i-check"/></svg>Verified HTTP request/response PoCs</span>
@@ -60,6 +61,49 @@ import { SITE } from '../data/site.ts';
         </div>
       </div>
       <p class="note-mono">Every finding includes verbatim HTTP evidence (redacted for secrets) plus one-click automated retesting when your team patches.</p>
+    </div>
+  </section>
+
+  <section class="section" id="sample-proof">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="cmd" data-scramble>Verified Benchmark Proof Pack &middot; OWASP Juice Shop</p>
+        <h2 data-split>Real Sentinel output you can <em>verify offline</em>.</h2>
+        <p>Inspect an unedited, redacted deliverable generated directly by <strong>Northlatch Sentinel v0.4.0</strong> during a bounded 15-minute autonomous run against <code>bkimminich/juice-shop</code> (2026-12-04T02:07Z). Every artifact is hashed and reproducible.</p>
+      </div>
+
+      <div class="run" data-reveal>
+        <div class="winbar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>OWASP Juice Shop Proof Bundle &middot; Task #3 (2026-12-04 UTC)</span>
+          <span class="right">4 findings &middot; sha256 verified</span>
+        </div>
+        <div class="rows">
+          <div class="row"><span class="k">target</span><span class="d"><code>bkimminich/juice-shop:latest</code> &mdash; digest <code>sha256:bf5cb00387fe6dee800d8171cd99ede78a9096d59aa88875d39ad48e9558148f</code></span><span class="pass">[ PINNED ]</span></div>
+          <div class="row"><span class="k">critical</span><span class="d"><b style="color:var(--text);font-weight:600">2 Critical (PoE 3/4 &amp; 4/4 Verified)</b> &mdash; CWE-89 login SQLi &amp; CWE-287 admin authentication bypass on <code>POST /rest/user/login</code></span><span class="pass">[ VERIFIED ]</span></div>
+          <div class="row"><span class="k">high / med</span><span class="d"><b style="color:var(--text);font-weight:600">1 High + 1 Medium (Executed-Live)</b> &mdash; CWE-284 admin REST exposure &amp; CWE-639 basket IDOR captured via proxy <code>:8788</code></span><span class="pass">[ CAPTURED ]</span></div>
+          <div class="row"><span class="k">digest</span><span class="d">Canonical <code>bundle.json</code> manifest &mdash; <code>sha256:2ca42ce8e89820cba1c09ae5e054decc9f46623675c0dbf0fe0d8e643aa49645</code></span><span class="pass">[ MATCH ]</span></div>
+          <div class="row"><span class="k">verify.sh</span><span class="d"><code>shasum -a 256 -c SHA256SUMS.txt</code> &mdash; covers PDF report, redacted <code>report.md</code>, and <code>bundle.json</code></span><span class="pass">[ 3/3 OK ]</span></div>
+        </div>
+        <div class="meta">
+          <div><span>issuer</span><span>Northlatch Labs LLC (ID 2026-002064040)</span></div>
+          <div><span>pdf sha256</span><code>181704dd2be8c457...4856ed13a</code></div>
+          <div><span>report sha256</span><code>f0ef4a44afa1f66e...02d93f810</code></div>
+          <div><span>redaction</span><span class="pass">JWT / COOKIE / HASH SCRUBBED</span></div>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:22px;flex-wrap:wrap" data-reveal>
+        <a class="btn btn-primary" href="/samples/sentinel-owasp-juice-shop/northlatch-sentinel-owasp-juice-shop-sample-report.pdf" target="_blank" rel="noopener">
+          <span>Download Sample PDF</span>
+          <svg><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="/samples/sentinel-owasp-juice-shop/bundle.json" target="_blank" rel="noopener">Canonical bundle.json</a>
+        <a class="btn btn-ghost" href="/samples/sentinel-owasp-juice-shop/report.md" target="_blank" rel="noopener">Redacted report.md</a>
+        <a class="btn btn-ghost" href="/samples/sentinel-owasp-juice-shop/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+        <a class="btn btn-ghost" href="/verify#try-verifier">Open Browser Verifier</a>
+      </div>
+      <p class="note-mono">Independent check: download all files into one folder and run <code>shasum -a 256 -c SHA256SUMS.txt</code>, or paste <code>bundle.json</code> into <a href="/verify#try-verifier">/verify</a> to recompute the SHA-256 digest offline.</p>
     </div>
   </section>
 

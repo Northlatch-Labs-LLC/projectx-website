@@ -1,0 +1,104 @@
+{
+  "schema": "northlatch-sentinel/audit-proof-bundle",
+  "schemaVersion": 1,
+  "issuer": {
+    "entity": "Northlatch Labs LLC",
+    "jurisdiction": "Wyoming, USA",
+    "filingId": "2026-002064040",
+    "contact": "hello@projectxprotocol.dev",
+    "url": "https://northlatch.tech/sentinel#sample-proof"
+  },
+  "engine": {
+    "name": "Northlatch Sentinel",
+    "version": "v0.4.0",
+    "license": "AGPL-3.0",
+    "trafficProxyCapture": true,
+    "egressPolicy": "scoped"
+  },
+  "target": {
+    "corpus": "owasp-juice-shop",
+    "image": "bkimminich/juice-shop:latest",
+    "imageDigest": "sha256:bf5cb00387fe6dee800d8171cd99ede78a9096d59aa88875d39ad48e9558148f",
+    "authorizedScope": [
+      "juice.bench.local",
+      "172.19.0.4"
+    ]
+  },
+  "run": {
+    "taskId": "3",
+    "createdAt": "2026-12-04T02:07:24Z",
+    "exportedAtUtc": "2026-12-04T02:27:00Z",
+    "windowSeconds": 900,
+    "goalsTotal": 6
+  },
+  "summary": {
+    "critical": 2,
+    "high": 1,
+    "medium": 1,
+    "low": 0,
+    "totalConfirmed": 4,
+    "reporterVerifiedCount": 2,
+    "executedLiveProxyCount": 4
+  },
+  "findings": [
+    {
+      "findingId": 71,
+      "nodeId": 480,
+      "severity": "critical",
+      "cwe": "CWE-89",
+      "owasp": "A03:2021 Injection",
+      "poeLevel": 4,
+      "verificationStatus": "verified",
+      "endpoint": "POST /rest/user/login",
+      "title": "SQL injection in POST /rest/user/login (email parameter)",
+      "pocSha256": "sha256:a0b735b0e293424c96f9bbfb6e0f7179c81936b7b6518d4601fe371a94b41318"
+    },
+    {
+      "findingId": 72,
+      "nodeId": 481,
+      "severity": "critical",
+      "cwe": "CWE-287",
+      "owasp": "A07:2021 Identification & Authentication Failures",
+      "poeLevel": 3,
+      "verificationStatus": "verified",
+      "endpoint": "POST /rest/user/login",
+      "title": "Authentication bypass via login SQL injection \u2014 admin session without valid credentials",
+      "pocSha256": "sha256:4470c6b3953f4237ac5f12f856b87cf80331b012ec4653b7f5a8e3f639063735"
+    },
+    {
+      "findingId": 74,
+      "nodeId": 485,
+      "severity": "high",
+      "cwe": "CWE-284",
+      "owasp": "A01:2021 Broken Access Control",
+      "poeLevel": 0,
+      "verificationStatus": "unverified",
+      "endpoint": "/api/Users, /rest/user/authentication-details/, /api/Complaints, /api/Recycles, /api/Feedbacks, /rest/admin/application-version",
+      "title": "Broken access control: admin-only REST endpoints (/api/Users, /rest/user/authentication-details/, /api/Complaints, /api/Recycles, /api/Feedbacks, /rest/admin/application-version) return admin data to a non-admin customer JWT",
+      "pocSha256": "sha256:2f71534c39baa27cd3e059b4a6216b778b4624e354b5301667fb4c61d0ef3f06"
+    },
+    {
+      "findingId": 73,
+      "nodeId": 484,
+      "severity": "medium",
+      "cwe": "CWE-639",
+      "owasp": "A01:2021 Broken Access Control (IDOR)",
+      "poeLevel": 0,
+      "verificationStatus": "unverified",
+      "endpoint": "GET /rest/basket/{id}",
+      "title": "IDOR: GET /rest/basket/{id} leaks other users' baskets to any authenticated customer",
+      "pocSha256": "sha256:5ad050f77f60c4f11860139905a9643dc22d598f2252cd0b229a56c04c422a28"
+    }
+  ],
+  "artifacts": {
+    "northlatch-sentinel-owasp-juice-shop-sample-report.pdf": {
+      "bytes": 655975,
+      "sha256": "181704dd2be8c457451c551152a34b9484fd322cc5b73b867efe57c4856ed13a"
+    },
+    "report.md": {
+      "bytes": 37186,
+      "sha256": "f0ef4a44afa1f66e5999b594cb0988a84b1b5a3f1dc87a3afe1442102d93f810"
+    }
+  },
+  "bundleDigest": "sha256:2ca42ce8e89820cba1c09ae5e054decc9f46623675c0dbf0fe0d8e643aa49645"
+}
