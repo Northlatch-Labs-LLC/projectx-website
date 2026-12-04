@@ -919,7 +919,8 @@ html[data-theme="light"] .theme-toggle .i-moon { display: none; }
 .run .rows { padding: var(--s4) var(--s5); display: grid; gap: var(--s3); font-size: .84rem; }
 .run .row { display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; }
 .run .row .k { color: var(--text-faint); font-family: var(--mono); font-size: .78rem; }
-.run .row .d { color: var(--text-muted); }
+.run .row .d { color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; }
+.run .row .d code { overflow-wrap: anywhere; word-break: break-all; }
 .run .row .pass { font-family: var(--mono); font-size: .78rem; font-weight: 700; }
 .run .meta { border-top: 1px solid var(--line); padding: var(--s4) var(--s5); display: grid; gap: var(--s2); font: 400 .78rem/1.5 var(--mono); }
 .run .meta div { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: var(--s3); }
