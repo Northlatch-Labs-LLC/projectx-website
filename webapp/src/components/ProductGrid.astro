@@ -1,103 +1,67 @@
 ---
-// Commercial product showcase:
-// 1. Flagship 6-product portfolio (3-up desktop, 2-up tablet, 1-up mobile)
-// 2. Infrastructure, Control Planes & Vertical Solutions (3-up desktop)
-// 3. Ecosystem Add-ons & Beta Programs strip
-import { PRODUCTS, PLATFORM_PRODUCTS, ALSO, IN_LAB } from '../data/site.ts';
+// Commercial product showcase: 6 core Cybersecurity & Applied Engineering capabilities + open-source strip.
+import { PRODUCTS, ALSO } from '../data/site.ts';
 
 const ICONS: Record<string, string> = {
   sentinel: '<path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><circle class="acc" cx="24" cy="23" r="6"/><path class="acc" d="M24 14v3M24 29v3M15 23h3M30 23h3"/>',
-  synappse: '<circle cx="10" cy="12" r="4"/><circle cx="38" cy="12" r="4"/><circle cx="24" cy="38" r="4"/><circle class="acc" cx="24" cy="22" r="3.5"/><path d="M13.5 14l7.5 6M34.5 14l-7.5 6M24 25.5V34"/>',
-  machines: '<rect x="6" y="6" width="15" height="15" rx="2"/><rect x="27" y="6" width="15" height="15" rx="2"/><rect x="6" y="27" width="15" height="15" rx="2"/><rect class="acc" x="27" y="27" width="15" height="15" rx="2"/>',
-  xlaunch: '<rect x="5" y="8" width="38" height="32" rx="3"/><path class="acc" d="M12 19l6 5-6 5"/><path d="M22 30h13"/>',
-  kestrel: '<rect x="12" y="12" width="24" height="24" rx="3"/><path class="acc" d="M18 30l6-12 6 12M20.5 25.5h7"/><path d="M12 18H6M12 30H6M36 18h6M36 30h6M18 12V6M30 12V6M18 36v6M30 36v6"/>',
   verify: '<path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path class="acc" d="M17 24l5 5 9-10"/>',
   gateways: '<circle class="acc" cx="9" cy="24" r="4"/><path d="M13 24h8M21 24l15-12M21 24h15M21 24l15 12"/><circle cx="39" cy="12" r="3"/><circle cx="39" cy="24" r="3"/><circle cx="39" cy="36" r="3"/>',
   hivex: '<path d="M24 5l16 9v20l-16 9-16-9V14z"/><path class="acc" d="M24 17l7 4v8l-7 4-7-4v-8z"/>',
-  'kestrel-surgical': '<path d="M4 27h9l4-10 6 20 5-14 3 4h13"/><path class="acc" d="M37 6v9M32.5 10.5h9"/>',
-  weir: '<path class="acc" d="M4 15c5-4 9-4 14 0s9 4 14 0 9-4 12-1"/><path d="M4 25c5-4 9-4 14 0s9 4 14 0 9-4 12-1"/><rect x="8" y="33" width="32" height="9" rx="2"/>',
-  draws: '<rect x="6" y="6" width="36" height="36" rx="4"/><path class="acc" d="M15 15l18 18M33 15L15 33"/>',
-  'move-skills': '<path d="M24 6c6 8 11 14 11 21a11 11 0 0 1-22 0c0-7 5-13 11-21z"/><path class="acc" d="M20.5 24l-3 4 3 4M27.5 24l3 4-3 4"/>',
+  synappse: '<circle cx="10" cy="12" r="4"/><circle cx="38" cy="12" r="4"/><circle cx="24" cy="38" r="4"/><circle class="acc" cx="24" cy="22" r="3.5"/><path d="M13.5 14l7.5 6M34.5 14l-7.5 6M24 25.5V34"/>',
+  machines: '<rect x="6" y="6" width="15" height="15" rx="2"/><rect x="27" y="6" width="15" height="15" rx="2"/><rect x="6" y="27" width="15" height="15" rx="2"/><rect class="acc" x="27" y="27" width="15" height="15" rx="2"/>',
 };
-
-const ALL_GROUPS = [
-  { items: PRODUCTS, isSecondary: false },
-  { items: PLATFORM_PRODUCTS, isSecondary: true },
-];
 ---
 
-{ALL_GROUPS.map((group) => (
-  <>
-    {group.isSecondary && (
-      <div class="subhead" style="margin-top:56px" data-reveal>
-        <p class="cmd" data-scramble>Infrastructure, Control Planes &amp; Specialized Solutions</p>
-        <h3>Dedicated runtimes, medical AI &amp; open-source tooling</h3>
+<div class="pgrid pgrid-3" role="list">
+  {PRODUCTS.map((p) => (
+    <article class="pcard" role="listitem" data-reveal data-cursor="Inspect">
+      <div class="pcard-top">
+        <span class="pcard-cat">{p.category}</span>
+        <span class="pcard-status"><i></i>{p.status}</span>
       </div>
-    )}
 
-    <div class="pgrid pgrid-3" role="list" style={group.isSecondary ? 'margin-top:20px' : undefined}>
-      {group.items.map((p) => (
-        <article class="pcard" role="listitem" data-reveal data-cursor="Inspect">
-          <div class="pcard-top">
-            <span class="pcard-cat">{p.category}</span>
-            <span class="pcard-status"><i></i>{p.status}</span>
-          </div>
+      <div class="pcard-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><Fragment set:html={ICONS[p.slug] || ICONS.sentinel} /></svg>
+      </div>
 
-          <div class="pcard-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><Fragment set:html={ICONS[p.slug] || ICONS.sentinel} /></svg>
-          </div>
+      <h3 class="pcard-title">{p.name}</h3>
+      <p class="pcard-audience">For {p.audience}</p>
+      <p class="pcard-headline">{p.headline}</p>
+      <p class="pcard-summary">{p.summary}</p>
 
-          <h3 class="pcard-title">{p.name}</h3>
-          <p class="pcard-audience">For {p.audience}</p>
-          <p class="pcard-headline">{p.headline}</p>
-          <p class="pcard-summary">{p.summary}</p>
+      <ul class="pcard-list">
+        {p.bullets.map((b) => (
+          <li>{b}</li>
+        ))}
+      </ul>
 
-          <ul class="pcard-list">
-            {p.bullets.map((b) => (
-              <li>{b}</li>
-            ))}
-          </ul>
+      <div class="pcard-pricing">
+        <strong>{p.priceLabel}</strong>
+        <span>{p.priceDetail}</span>
+      </div>
 
-          <div class="pcard-pricing">
-            <strong>{p.priceLabel}</strong>
-            <span>{p.priceDetail}</span>
-          </div>
+      <div class="pcard-actions">
+        <a class="btn btn-primary btn-sm" href={p.primaryHref} data-magnetic>
+          <span>{p.primaryCta}</span>
+          <svg><use href={p.external ? '#i-out' : '#i-arrow'}/></svg>
+        </a>
+        {p.secondaryCta && p.secondaryHref && (
+          <a class="pcard-link-sec" href={p.secondaryHref}>{p.secondaryCta} &rarr;</a>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
 
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href={p.primaryHref} data-magnetic>
-              <span>{p.primaryCta}</span>
-              <svg><use href={p.external ? '#i-out' : '#i-arrow'}/></svg>
-            </a>
-            {p.secondaryCta && p.secondaryHref && (
-              <a class="pcard-link-sec" href={p.secondaryHref}>{p.secondaryCta} &rarr;</a>
-            )}
-          </div>
-        </article>
-      ))}
-    </div>
-  </>
-))}
-
-<div class="pstrip" data-reveal>
+<div class="pstrip" data-reveal style="grid-template-columns:1fr">
   <div class="pstrip-group">
-    <span class="pstrip-label">Open Ecosystem &amp; Developer Packages</span>
+    <span class="pstrip-label">Open Security Standards &amp; Corporate Repositories</span>
     {ALSO.map((a) => (
       <a class="pstrip-item" href={a.external ?? a.href}>
         <b>{a.name}</b>
         <span class="tag tag-live">{a.live}</span>
         <span class="pstrip-text">{a.text}</span>
         <span class="pstrip-arrow" aria-hidden="true">{a.external ? '↗' : '→'}</span>
-      </a>
-    ))}
-  </div>
-  <div class="pstrip-group">
-    <span class="pstrip-label">In Beta &amp; Active Development</span>
-    {IN_LAB.map((a) => (
-      <a class="pstrip-item" href={a.href}>
-        <b>{a.name}</b>
-        <span class="tag tag-beta">{a.live}</span>
-        <span class="pstrip-text">{a.text}</span>
-        <span class="pstrip-arrow" aria-hidden="true">→</span>
       </a>
     ))}
   </div>

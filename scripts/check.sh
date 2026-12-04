@@ -73,7 +73,7 @@ if git diff --cached --name-only 2>/dev/null | grep -q .; then
   python3 scripts/scan-secrets.py || fail "secret scan"
 else
   printf 'nothing staged — scanning the working tree instead\n'
-  python3 scripts/scan-secrets.py site webapp/src webapp/scripts webapp/public api scripts config README.md || fail "secret scan"
+  python3 scripts/scan-secrets.py webapp/src webapp/scripts webapp/public dev-site api scripts config README.md || fail "secret scan"
 fi
 
 hr "Links (dist)"

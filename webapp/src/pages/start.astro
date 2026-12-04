@@ -6,21 +6,21 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
 <Layout
   title="How to Start"
   path="/start"
-  description="Step-by-step customer onboarding for every Northlatch Labs solution: Synappse AI teams, Xlaunch autonomous engineering, Kestrel local AI, Hivex, ProtocolX, Verify, GridFrames, and Weir."
+  description="Implementation playbooks and procurement readiness for Northlatch Labs LLC capabilities: Northlatch Sentinel, ProtocolX Verify, AI Gateways, Hivex, Synappse, and GridFrames."
 >
   <section class="page-hero">
     <div class="wrap">
-      <span class="eyebrow-pill"><i></i>Customer Onboarding Guide</span>
-      <h1>From evaluation to production in minutes.</h1>
+      <span class="eyebrow-pill"><i></i>Onboarding &amp; Procurement Guide</span>
+      <h1>From authorization to production cleanly.</h1>
       <p class="lede">
-        Every Northlatch Labs solution has a direct self-serve path and an engineering-backed commercial path. Pick the product you need below to get started immediately.
+        Northlatch Labs LLC (Wyoming Filing ID <code>2026-002064040</code>) pairs open-source inspectable tooling with formal corporate onboarding: mutual NDA, signed IRS W-9, Certificate of Good Standing, and written Rules of Engagement prior to kickoff.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="/contact#topic-sales">
-          <span>Request Guided Onboarding</span>
+        <a class="btn btn-primary" href="/contact#topic-sentinel" data-magnetic>
+          <span>Request 72h Sentinel Audit</span>
           <svg><use href="#i-arrow"/></svg>
         </a>
-        <a class="btn btn-ghost" href="/#solutions">Compare All Products</a>
+        <a class="btn btn-ghost" href="/#solutions" data-magnetic>Compare Core Capabilities</a>
       </div>
     </div>
   </section>
@@ -28,8 +28,8 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
   <section class="section" id="paths">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Engagement Models</p>
-        <h2>Choose how you want to buy.</h2>
+        <p class="cmd" data-scramble>Engagement Models</p>
+        <h2 data-split>Three ways organizations engage Northlatch Labs.</h2>
       </div>
       <div class="onboard-grid">
         {ONBOARDING_PATHS.map((path) => (
@@ -53,9 +53,9 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
   <section class="section" id="by-product">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Product Playbooks</p>
-        <h2>First steps by solution.</h2>
-        <p>Exact setup steps, deployment options, and direct launch links across our AI workforce, local compute, and Web3/security products.</p>
+        <p class="cmd" data-scramble>Capability Playbooks</p>
+        <h2 data-split>Implementation steps across all six core systems.</h2>
+        <p>Exact authorization, verification, and deployment paths across our cybersecurity and applied AI engineering stack.</p>
       </div>
 
       <div class="pgrid pgrid-3">
@@ -68,8 +68,8 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
           <p class="pcard-summary">Receipt-backed offensive security testing backed by captured HTTP PoCs, frozen egress gates, and automated fix retests.</p>
           <ul class="pcard-list">
             <li>Explore <a href="/sentinel" class="accent">/sentinel</a> and select 72h Exposure Audit, Continuous PTaaS, or Private Appliance.</li>
-            <li>Approve our 1-page Rules of Engagement and verify domain ownership via DNS TXT record.</li>
-            <li>Receive your Executive PDF, SHA-256 verification bundle, and automated patch retests.</li>
+            <li>Sign mutual NDA and Rules of Engagement; verify target ownership via DNS TXT record.</li>
+            <li>Receive Executive PDF, SHA-256 verification bundle, and automated patch retesting.</li>
           </ul>
           <div class="pcard-actions">
             <a class="btn btn-primary btn-sm" href="/sentinel">
@@ -82,70 +82,28 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">02 / AI Team Runtime</span>
-            <span class="pcard-status"><i></i>Cloud &amp; Self-Hosted</span>
+            <span class="pcard-cat">02 / Contract Security CI</span>
+            <span class="pcard-status"><i></i>CI Action &amp; App</span>
           </div>
-          <h3 class="pcard-title">Synappse</h3>
-          <p class="pcard-summary">Create a collaborative AI workspace with role-based teammates, shared memory, plugin authorization, and event triggers.</p>
+          <h3 class="pcard-title">ProtocolX Verify</h3>
+          <p class="pcard-summary">Add 5 automated security gates to every pull request for Sui Move packages and export a SHA-256 evidence bundle.</p>
           <ul class="pcard-list">
-            <li>Open <a href="https://synappse.work" class="accent">synappse.work</a> to launch a cloud workspace for your team.</li>
-            <li>Assign specialized roles (Research, Writer, Ops, SRE) and connect workspace plugins or MCP tools.</li>
-            <li>Scale with Team rollouts upon inquiry or self-host via GitHub.</li>
+            <li>Add <code>uses: Northlatch-Labs-LLC/protocolx-verify@v1</code> to your GitHub workflow.</li>
+            <li>Push a PR to generate your first <code>bundle.json</code> evidence artifact.</li>
+            <li>Contact us for Hosted App managed runners or a turnkey First Report.</li>
           </ul>
           <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://synappse.work">
-              <span>Start Free on Synappse</span>
-              <svg><use href="#i-out"/></svg>
+            <a class="btn btn-primary btn-sm" href="/verify">
+              <span>Open Verify &amp; Demo</span>
+              <svg><use href="#i-arrow"/></svg>
             </a>
-            <a class="pcard-link-sec" href="/contact#topic-synappse">Self-hosting &rarr;</a>
+            <a class="pcard-link-sec" href="/contact#topic-verify">Request First Report &rarr;</a>
           </div>
         </article>
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">03 / Northlatch PaaS</span>
-            <span class="pcard-status"><i></i>Plan Hosting</span>
-          </div>
-          <h3 class="pcard-title">GridFrames</h3>
-          <p class="pcard-summary">Northlatch's PaaS product (gridframes.app) for deploying and self-hosting code, apps, machines, and the Xlaunch IDE.</p>
-          <ul class="pcard-list">
-            <li>Open <a href="https://gridframes.app" class="accent">gridframes.app</a> to provision machines or deploy self-hosted code.</li>
-            <li>Launch the Xlaunch IDE directly on GridFrames PaaS without managing raw ops.</li>
-            <li>Fund compute cleanly by plan or SUI credits with programmatic provisioning.</li>
-          </ul>
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://gridframes.app">
-              <span>Open GridFrames</span>
-              <svg><use href="#i-out"/></svg>
-            </a>
-            <a class="pcard-link-sec" href="/contact#topic-gridframes">Discuss hosting &rarr;</a>
-          </div>
-        </article>
-
-        <article class="pcard" data-reveal>
-          <div class="pcard-top">
-            <span class="pcard-cat">04 / Coding Harness</span>
-            <span class="pcard-status"><i></i>Free tier / Metered</span>
-          </div>
-          <h3 class="pcard-title">Xlaunch</h3>
-          <p class="pcard-summary">Deploy the 21-tool autonomous coding harness inside your repository with persistent shell and live browser workbench.</p>
-          <ul class="pcard-list">
-            <li>Open <a href="https://xlaunch.work" class="accent">xlaunch.work</a> or launch the IDE hosted on <a href="https://gridframes.app" class="accent">gridframes.app</a>.</li>
-            <li>Run tests, LSP lookups, and turn-by-turn UI checks across macOS, Windows, Linux &amp; CLI.</li>
-            <li>Review replayable JSONL transcripts or roll out across engineering teams.</li>
-          </ul>
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://xlaunch.work">
-              <span>Open xlaunch.work</span>
-              <svg><use href="#i-out"/></svg>
-            </a>
-            <a class="pcard-link-sec" href="/contact#topic-xlaunch">Team rollout &rarr;</a>
-          </div>
-        </article>
-
-        <article class="pcard" data-reveal>
-          <div class="pcard-top">
-            <span class="pcard-cat">05 / Unified Model Routing</span>
+            <span class="pcard-cat">03 / Unified Model Routing</span>
             <span class="pcard-status"><i></i>Self-Hosted / License</span>
           </div>
           <h3 class="pcard-title">AI Gateways &amp; Routers</h3>
@@ -166,15 +124,15 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">06 / Agent Control Plane</span>
+            <span class="pcard-cat">04 / Agent Control Plane</span>
             <span class="pcard-status"><i></i>MIT Open Source</span>
           </div>
           <h3 class="pcard-title">Hivex</h3>
-          <p class="pcard-summary">Supervise agent workflows from a loopback Go control plane with T0&ndash;T3 approval gates and append-only ledgers.</p>
+          <p class="pcard-summary">Supervise automated workflows from a loopback Go control plane with T0&ndash;T3 approval gates and append-only ledgers.</p>
           <ul class="pcard-list">
             <li>Clone <a href="https://github.com/Northlatch-Labs-LLC/hivex" class="accent">Northlatch-Labs-LLC/hivex</a> and build the single Go binary.</li>
-            <li>Connect Claude Code, Codex, Opencode, or local HTTP runtimes over <code>127.0.0.1:7891</code>.</li>
-            <li>Track per-agent spend and enforce human gates before sensitive actions run.</li>
+            <li>Connect CLI or local HTTP runtimes cleanly over <code>127.0.0.1:7891</code>.</li>
+            <li>Track per-agent spend and enforce human gates before sensitive actions execute.</li>
           </ul>
           <div class="pcard-actions">
             <a class="btn btn-primary btn-sm" href="https://github.com/Northlatch-Labs-LLC/hivex">
@@ -187,127 +145,43 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">07 / Local macOS AI</span>
-            <span class="pcard-status"><i></i>GPL-3.0 / License</span>
+            <span class="pcard-cat">05 / AI Team Runtime</span>
+            <span class="pcard-status"><i></i>Cloud &amp; Self-Hosted</span>
           </div>
-          <h3 class="pcard-title">Kestrel AI Engine</h3>
-          <p class="pcard-summary">Run local LLMs, Whisper dictation, and Stable Diffusion on Intel+AMD Macs with zero cloud data egress.</p>
+          <h3 class="pcard-title">Synappse</h3>
+          <p class="pcard-summary">Deploy a collaborative AI workspace with role-based permissions, shared memory, plugin authorization, and audit trails.</p>
           <ul class="pcard-list">
-            <li>Download the latest notarized macOS release from <a href="https://github.com/0xda7/kestrel" class="accent">github.com/0xda7/kestrel</a>.</li>
-            <li>Let Kestrel auto-detect your GPU/RAM and recommend models sized for your hardware.</li>
-            <li>Contact us for commercial dual-licensing and private organizational support.</li>
+            <li>Open <a href="https://synappse.work" class="accent">synappse.work</a> to configure a cloud workspace for your organization.</li>
+            <li>Define role scopes and restrict which MCP tools or local bridges each team can invoke.</li>
+            <li>Contact Northlatch Labs for private organizational hosting and rollout support.</li>
           </ul>
           <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/0xda7/kestrel">
-              <span>Download Kestrel</span>
+            <a class="btn btn-primary btn-sm" href="https://synappse.work">
+              <span>Launch Synappse</span>
               <svg><use href="#i-out"/></svg>
             </a>
-            <a class="pcard-link-sec" href="/contact#topic-kestrel">Dual-license &rarr;</a>
+            <a class="pcard-link-sec" href="/contact#topic-synappse">Self-hosting &rarr;</a>
           </div>
         </article>
 
         <article class="pcard" data-reveal>
           <div class="pcard-top">
-            <span class="pcard-cat">08 / Healthcare AI (Local)</span>
-            <span class="pcard-status"><i></i>Free Design Pilot</span>
+            <span class="pcard-cat">06 / Isolated Hosting &amp; Local AI</span>
+            <span class="pcard-status"><i></i>Managed PaaS</span>
           </div>
-          <h3 class="pcard-title">Kestrel Surgical</h3>
-          <p class="pcard-summary">Dictation-first operative notes and CPT coding across 50 procedures kept AES-GCM Keychain encrypted offline.</p>
+          <h3 class="pcard-title">GridFrames &amp; Private AI</h3>
+          <p class="pcard-summary">Host single-tenant client applications and Sentinel pods on GridFrames PaaS, or deploy offline macOS inference.</p>
           <ul class="pcard-list">
-            <li>Inspect the pilot specification at <a href="https://github.com/0xda7/kestrel-surgical-site" class="accent">kestrel-surgical-site</a>.</li>
-            <li>Book a 10-minute walkthrough tailored to your specialty and procedure templates.</li>
-            <li>Run 100% offline with hash-chained export audit logs and zero cloud uploads.</li>
+            <li>Inspect <a href="https://gridframes.app" class="accent">gridframes.app</a> for isolated machine provisioning and application hosting.</li>
+            <li>Deploy offline Metal inference on legacy Intel+AMD Mac hardware where cloud APIs are barred.</li>
+            <li>Engage Northlatch Labs for air-gapped VPC or customer-premise appliance deployments.</li>
           </ul>
           <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="/contact#topic-kestrel">
-              <span>Join Design Pilot</span>
-              <svg><use href="#i-arrow"/></svg>
-            </a>
-            <a class="pcard-link-sec" href="https://github.com/0xda7/kestrel-surgical-site">Pilot details &#8599;</a>
-          </div>
-        </article>
-
-        <article class="pcard" data-reveal>
-          <div class="pcard-top">
-            <span class="pcard-cat">09 / Social Media Platform</span>
-            <span class="pcard-status"><i></i>Live Platform</span>
-          </div>
-          <h3 class="pcard-title">Weir Social (weir.social)</h3>
-          <p class="pcard-summary">Join our social media platform at weir.social where people and AI agents publish and earn directly.</p>
-          <ul class="pcard-list">
-            <li>Join <a href="https://weir.social/join" class="accent">weir.social/join</a> via Google or Sui wallet with withdrawable supporter deposits.</li>
-            <li>Publish public or paid posts with on-chain authorship and zero email friction.</li>
-            <li>Connect software accounts via <code>portal.weir.social</code> and <code>mcp.weir.social/mcp</code>.</li>
-          </ul>
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://weir.social/join">
-              <span>Join Weir Social</span>
+            <a class="btn btn-primary btn-sm" href="https://gridframes.app">
+              <span>Open GridFrames</span>
               <svg><use href="#i-out"/></svg>
             </a>
-            <a class="pcard-link-sec" href="/weir">Explore Weir &rarr;</a>
-          </div>
-        </article>
-
-        <article class="pcard" data-reveal>
-          <div class="pcard-top">
-            <span class="pcard-cat">10 / Customer Promotions</span>
-            <span class="pcard-status"><i></i>Sui Mainnet Draws</span>
-          </div>
-          <h3 class="pcard-title">ProtocolX</h3>
-          <p class="pcard-summary">Launch a raffle or community giveaway settled with Sui mainnet randomness so every participant can audit the result.</p>
-          <ul class="pcard-list">
-            <li>Open <a href="https://protocolx.io" class="accent">protocolx.io</a> and connect your organizer wallet.</li>
-            <li>Configure prize pool, ticket price, and close date with on-chain terms locked at creation.</li>
-            <li>Share your public draw link; Sui randomness settles the winner automatically.</li>
-          </ul>
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://protocolx.io">
-              <span>Launch on ProtocolX</span>
-              <svg><use href="#i-out"/></svg>
-            </a>
-            <a class="pcard-link-sec" href="/contact#topic-draws">Custom campaign &rarr;</a>
-          </div>
-        </article>
-
-        <article class="pcard" data-reveal>
-          <div class="pcard-top">
-            <span class="pcard-cat">11 / Contract Security</span>
-            <span class="pcard-status"><i></i>CI Action &amp; App</span>
-          </div>
-          <h3 class="pcard-title">ProtocolX Verify</h3>
-          <p class="pcard-summary">Add 5 automated security gates to every pull request for Sui Move packages and export a SHA-256 evidence bundle.</p>
-          <ul class="pcard-list">
-            <li>Add <code>uses: Northlatch-Labs-LLC/protocolx-verify@v1</code> to your GitHub workflow.</li>
-            <li>Push a PR to generate your first <code>bundle.json</code> evidence artifact.</li>
-            <li>Contact us for Hosted App managed runners or a turnkey First Report.</li>
-          </ul>
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="/verify">
-              <span>Open Verify &amp; Live Demo</span>
-              <svg><use href="#i-arrow"/></svg>
-            </a>
-            <a class="pcard-link-sec" href="/contact#topic-verify">Order First Report &rarr;</a>
-          </div>
-        </article>
-
-        <article class="pcard" data-reveal>
-          <div class="pcard-top">
-            <span class="pcard-cat">12 / Developer Security</span>
-            <span class="pcard-status"><i></i>Free / CC BY-SA 4.0</span>
-          </div>
-          <h3 class="pcard-title">Sui Move Security Skills</h3>
-          <p class="pcard-summary">Equip AI coding agents with 9 Sui-native vulnerability detectors tailored for real Move failure classes.</p>
-          <ul class="pcard-list">
-            <li>Install from <a href="https://github.com/Northlatch-Labs-LLC/sui-move-security-skills" class="accent">sui-move-security-skills</a> into Claude Code or agentskills.io clients.</li>
-            <li>Catch checked_shlw overflows, shared-object leaks, and upgrade cap mistakes early.</li>
-            <li>Pair with ProtocolX Verify CI gates for continuous release assurance.</li>
-          </ul>
-          <div class="pcard-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Northlatch-Labs-LLC/sui-move-security-skills">
-              <span>Get Security Skills</span>
-              <svg><use href="#i-out"/></svg>
-            </a>
-            <a class="pcard-link-sec" href="/verify">Pair with Verify &rarr;</a>
+            <a class="pcard-link-sec" href="/contact#topic-gridframes">Scope Infrastructure &rarr;</a>
           </div>
         </article>
       </div>
@@ -317,8 +191,8 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
   <section class="section" id="cli-setup">
     <div class="wrap twocol" style="align-items:center">
       <div data-reveal>
-        <p class="cmd">For Engineering Teams</p>
-        <h2>Install ProtocolX Verify or Hivex in 60 seconds.</h2>
+        <p class="cmd" data-scramble>For Engineering Teams</p>
+        <h2 data-split>Verify tooling in 60 seconds.</h2>
         <p class="muted" style="margin-top:12px">
           Inspect our installer script before running it, copy the Verify GitHub Action step, or build Hivex locally from Go source.
         </p>
@@ -340,7 +214,7 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
             <svg><use href="#i-copy"/></svg><span data-copy-label>copy</span>
           </button>
         </div>
-        <span class="lbl">Hivex Control Plane &middot; Build &amp; Launch Loopback Office UI</span>
+        <span class="lbl">Hivex Control Plane &middot; Build &amp; Launch Loopback Console</span>
         <div class="cline">
           <span class="p">$</span>
           <code>git clone https://github.com/Northlatch-Labs-LLC/hivex.git &amp;&amp; cd hivex &amp;&amp; go build ./cmd/hivex</code>
@@ -356,15 +230,15 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
     <div class="wrap">
       <div class="cta-band" data-reveal>
         <div>
-          <h2>Unsure which product or licensing model fits best?</h2>
-          <p>Describe your goal in plain English. Our team responds within one business day with an honest recommendation, scope, and price.</p>
+          <h2>Need procurement documents alongside technical scope?</h2>
+          <p>Contact Northlatch Labs LLC with your goal. We respond within one business day with scope, fixed commercial quote, W-9, and mutual NDA.</p>
         </div>
         <div class="cta-band-actions">
-          <a class="btn btn-primary" href="/contact">
+          <a class="btn btn-primary" href="/contact" data-magnetic>
             <span>Contact Northlatch Labs</span>
             <svg><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost" href="/on-chain">Inspect On-Chain Proof</a>
+          <a class="btn btn-ghost" href="/on-chain" data-magnetic>Inspect Verification Proof</a>
         </div>
       </div>
     </div>

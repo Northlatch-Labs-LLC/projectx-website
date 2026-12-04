@@ -13,11 +13,11 @@ import Layout from '../layouts/Layout.astro';
         <span class="eyebrow-pill"><i></i>Public Verification</span>
         <h1>Verifiable on Sui mainnet.</h1>
         <p class="lede">
-          Every product claim on northlatch.tech is backed by published packages and inspectable source code. Review our live mainnet deployments below without needing to ask our sales team for access.
+          Every verification claim on northlatch.tech is backed by reproducible local builds, deterministic SHA-256 evidence manifests, and inspectable source repositories under <code>github.com/Northlatch-Labs-LLC</code>. Review our verification pipeline and historical mainnet registry below.
         </p>
       </div>
       <figure class="markfig">
-        <div class="markfield" data-mark="hero" data-mark-seq="mark,sui" role="img" aria-label="Animated geometric blocks forming the Sui mark."></div>
+        <div class="markfield" data-mark="hero" data-mark-seq="mark,sui" role="img" aria-label="Animated geometric blocks representing deterministic verification."></div>
       </figure>
     </div>
   </section>
@@ -29,46 +29,26 @@ import Layout from '../layouts/Layout.astro';
           <thead>
             <tr>
               <th>Package</th>
-              <th>Mainnet Address</th>
-              <th class="r">Version &amp; Modules</th>
+              <th>Sui Mainnet Address</th>
+              <th class="r">Scope &amp; Modules</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="accent"><strong>weir core</strong></td>
-              <td class="num"><a class="addr" href="https://suivision.xyz/package/0xdc6dbb96885ba049c5d860d0b775b9e968cf9053a227861ae006f22e352884b5">0xdc6dbb96885ba049c5d860d0b775b9e968cf9053a227861ae006f22e352884b5</a></td>
-              <td class="r num">v5 &middot; account, creator, entitlement, key_registry, platform, stake</td>
-            </tr>
-            <tr>
-              <td class="accent"><strong>weir core (original)</strong></td>
-              <td class="num"><a class="addr" href="https://suivision.xyz/package/0xc5c833991ed1123d70b1001c0bcdb01ec5728b09f25dfc42a0edaf16005d404d">0xc5c833991ed1123d70b1001c0bcdb01ec5728b09f25dfc42a0edaf16005d404d</a></td>
-              <td class="r num">v5 lineage root &middot; Seal namespace package</td>
-            </tr>
-            <tr>
-              <td class="accent"><strong>weir payments (USDC)</strong></td>
-              <td class="num"><a class="addr" href="https://suivision.xyz/package/0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7">0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7</a></td>
-              <td class="r num">v1 &middot; usdc</td>
-            </tr>
-            <tr>
-              <td class="accent"><strong>weir key server</strong></td>
-              <td class="num"><a class="addr" href="https://suivision.xyz/package/0x9636e0c761e7476b8579cb13d543838e3732ca482dc0a64f086f57b60c024e23">0x9636e0c761e7476b8579cb13d543838e3732ca482dc0a64f086f57b60c024e23</a></td>
-              <td class="r num">v5 &middot; key_server, hmac, kdf, gf256</td>
-            </tr>
-            <tr>
               <td class="accent"><strong>projectx_raffle</strong></td>
               <td class="num"><a class="addr" href="https://suivision.xyz/package/0xb475146208b53d16c3498c9757d623386c17fc197df544386ed496a74e79f8ee">0xb475146208b53d16c3498c9757d623386c17fc197df544386ed496a74e79f8ee</a></td>
-              <td class="r num">v6 &middot; fenwick, raffle_v1</td>
+              <td class="r num">v6 &middot; fenwick, raffle_v1 (archived protocol archive)</td>
             </tr>
             <tr>
               <td class="accent"><strong>northlatch_soul</strong></td>
               <td class="num"><a class="addr" href="https://suivision.xyz/package/0x8d6567ed7bf34d99eefefe745c3a282fd89a12fdcd77e6bd10b19b35b599635f">0x8d6567ed7bf34d99eefefe745c3a282fd89a12fdcd77e6bd10b19b35b599635f</a></td>
-              <td class="r num">v1 &middot; soul</td>
+              <td class="r num">v1 &middot; soul identity primitive</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="small faint" style="margin-top:16px" data-reveal>
-        Every published package behind our live products is listed with its full Sui mainnet address (resolved over Sui GraphQL on 2026-11-25). Accounts and vaults are live objects rather than packages, and are linked directly on the <a href="/agents" class="accent">Agents page</a>.
+        Mainnet package addresses resolved over Sui GraphQL on 2026-11-25. For active CI security gates and bundle verification tooling, inspect <a href="/verify" class="accent">ProtocolX Verify</a>.
       </p>
 
       <div class="twocol" style="margin-top:48px">

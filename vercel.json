@@ -71,7 +71,7 @@
     },
     {
       "source": "/market",
-      "destination": "https://northlatch.tech/more",
+      "destination": "https://northlatch.tech/",
       "statusCode": 308
     },
     {
@@ -81,7 +81,17 @@
     },
     {
       "source": "/draws",
-      "destination": "https://protocolx.io",
+      "destination": "https://northlatch.tech/",
+      "statusCode": 308
+    },
+    {
+      "source": "/weir",
+      "destination": "https://northlatch.tech/",
+      "statusCode": 308
+    },
+    {
+      "source": "/agents",
+      "destination": "https://northlatch.tech/sentinel",
       "statusCode": 308
     }
   ]

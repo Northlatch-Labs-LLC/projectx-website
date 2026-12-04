@@ -77,8 +77,8 @@ const fullTitle = path === '/' ? `${SITE.name} — ${SITE.tagline}` : `${title} 
       <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="/sentinel" aria-current={path === '/sentinel' ? 'page' : undefined}>Sentinel</a>
         <a href="/#solutions">Solutions</a>
+        <a href="/verify" aria-current={path === '/verify' ? 'page' : undefined}>Verify</a>
         <a href="/start" aria-current={path === '/start' ? 'page' : undefined}>How to Start</a>
-        <a href="/on-chain" aria-current={path === '/on-chain' ? 'page' : undefined}>Proof</a>
         <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Contact</a>
         <span class="nav-indicator" aria-hidden="true"></span>
       </nav>
@@ -105,16 +105,16 @@ const fullTitle = path === '/' ? `${SITE.name} — ${SITE.tagline}` : `${title} 
     </div>
 
     <div class="nav-panel" id="nav-panel" data-open="false">
-      <span class="nav-group">Flagship Software</span>
+      <span class="nav-group">Core Capabilities</span>
       {PRODUCTS.map((p) => (
         <a href={p.primaryHref}>{p.name} &mdash; {p.category} {p.external ? '↗' : ''}</a>
       ))}
-      <a href="/more">GridFrames, AI Gateways, Hivex &amp; More</a>
-      <span class="nav-group">Company &amp; Onboarding</span>
-      <a href="/start">How to Become a Customer</a>
-      <a href="/on-chain">On-Chain Verification &amp; Proof</a>
-      <a href="/agents">Autonomous Production Agents</a>
-      <a href="/contact">Contact Sales &amp; Custom Builds</a>
+      <a href="/more">Security Standards &amp; Open Repositories</a>
+      <span class="nav-group">Governance &amp; Onboarding</span>
+      <a href="/start">Onboarding &amp; Implementation Guide</a>
+      <a href="/on-chain">Verification &amp; Proof</a>
+      <a href="/security">Security Policy &amp; Safe Harbor</a>
+      <a href="/contact">Contact Engineering Desk</a>
       <a class="btn btn-primary" href="/contact">Start a Project &rarr;</a>
     </div>
   </header>
@@ -152,48 +152,44 @@ const fullTitle = path === '/' ? `${SITE.name} — ${SITE.tagline}` : `${title} 
         </div>
 
         <div>
-          <h4>AI, PaaS &amp; Gateways</h4>
-          <nav aria-label="AI and PaaS Solutions">
-            <a href="https://synappse.work">Synappse AI Teams &#8599;</a>
-            <a href="https://gridframes.app">GridFrames PaaS &#8599;</a>
-            <a href="https://xlaunch.work">Xlaunch &#8599;</a>
-            <a href="https://github.com/Northlatch-Labs-LLC/xlaunch-gateway">AI Gateways &amp; Routers &#8599;</a>
-            <a href="https://github.com/0xda7/kestrel">Kestrel AI Engine &#8599;</a>
-            <a href="https://github.com/Northlatch-Labs-LLC/hivex">Hivex Control Plane &#8599;</a>
-          </nav>
-        </div>
-
-        <div>
-          <h4>Cybersecurity, Social &amp; Web3</h4>
-          <nav aria-label="Cybersecurity, Social and Web3 Solutions">
+          <h4>Cybersecurity &amp; Verification</h4>
+          <nav aria-label="Cybersecurity Solutions">
             <a href="/sentinel">Northlatch Sentinel</a>
-            <a href="/weir">Weir Social (weir.social)</a>
             <a href="/verify">ProtocolX Verify</a>
-            <a href="https://protocolx.io">ProtocolX Draws &#8599;</a>
-            <a href="/on-chain">On-Chain Proof</a>
-            <a href="/agents">Autonomous Agents</a>
-            <a href="/more">All Open-Source Repos</a>
+            <a href="/on-chain">Verification &amp; Proof</a>
+            <a href="/security">Security Policy</a>
           </nav>
         </div>
 
         <div>
-          <h4>Company &amp; Legal</h4>
+          <h4>Applied AI Infrastructure</h4>
+          <nav aria-label="Applied AI Infrastructure">
+            <a href="https://github.com/Northlatch-Labs-LLC/xlaunch-gateway">AI Gateways &amp; Routers &#8599;</a>
+            <a href="https://github.com/Northlatch-Labs-LLC/hivex">Hivex Control Plane &#8599;</a>
+            <a href="https://synappse.work">Synappse Workspaces &#8599;</a>
+            <a href="https://gridframes.app">GridFrames PaaS &#8599;</a>
+            <a href="/more">Open-Source Repositories</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4>Company &amp; Governance</h4>
           <nav aria-label="Company and Legal">
             <a href="/start">How to Start</a>
             <a href="/contact">Contact Sales</a>
-            <a href="https://projectxprotocol.dev">Founder Card (.dev) &#8599;</a>
-            <a href="/security">Security Policy</a>
+            <a href="https://projectxprotocol.dev">Engineering Brief (.dev) &#8599;</a>
             <a href="/privacy">Privacy Policy</a>
             <a href="/privacy#cookies">Cookie Notice</a>
             <a href="/terms">Terms of Service</a>
             <a href="/disclaimer">Disclaimer</a>
+            <a href="/trademarks">Trademarks</a>
           </nav>
         </div>
       </div>
 
       <div class="legal">
-        <span>&copy; <span data-year>2026</span> {SITE.legalName}. All rights reserved.</span>
-        <span>Open-source repositories at <a href="https://github.com/Northlatch-Labs-LLC">Northlatch-Labs-LLC</a> &amp; <a href="https://github.com/0xda7">0xda7</a> · <a href="/on-chain">Mainnet proof</a></span>
+        <span>&copy; <span data-year>2026</span> {SITE.legalName} &middot; Wyoming LLC (ID {SITE.filingId}).</span>
+        <span>Open-source tooling at <a href="https://github.com/Northlatch-Labs-LLC">github.com/Northlatch-Labs-LLC</a> · <a href="/security">Responsible disclosure</a></span>
       </div>
     </div>
   </footer>

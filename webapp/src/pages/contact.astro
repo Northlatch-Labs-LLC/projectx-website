@@ -6,27 +6,27 @@ import { SITE } from '../data/site.ts';
 <Layout
   title="Contact Sales & Engineering"
   path="/contact"
-  description="Contact Northlatch Labs to scope a custom software build, request a ProtocolX Verify First Report, or discuss enterprise deployments. Reply within one business day."
+  description="Contact Northlatch Labs LLC to scope a Northlatch Sentinel penetration test, ProtocolX Verify rollout, or private AI infrastructure deployment. Response within one business day."
 >
   <Fragment slot="head"><script is:inline src="/js/dev.js" defer></script></Fragment>
 
   <section class="page-hero">
     <div class="wrap hero-grid" style="align-items:start">
       <div>
-        <span class="eyebrow-pill"><i></i>Direct Engineering Access</span>
-        <h1>Talk to Northlatch Labs.</h1>
+        <span class="eyebrow-pill"><i></i>Northlatch Labs LLC &middot; Engineering Desk</span>
+        <h1 data-split>Contact <em>Northlatch Labs</em>.</h1>
         <p class="lede">
-          Whether you want to book a Northlatch Sentinel 72-Hour Exposure Audit, start Continuous PTaaS, order a Verify First Report, or commission a custom AI build &mdash; describe what you need and receive a concrete scope, pricing, and timeline within one business day.
+          Whether you are scheduling a Northlatch Sentinel 72-Hour Exposure Audit, continuous PTaaS, ProtocolX Verify CI checks, or governed AI infrastructure &mdash; share your scope and receive a written proposal, commercial quote, mutual NDA, and W-9 within one business day.
         </p>
 
         <div class="card" style="margin-top:28px">
-          <p class="cmd">Direct Email</p>
+          <p class="cmd">Corporate Desk &amp; Entity Verification</p>
           <p style="margin-bottom:8px">
             <a class="mail-big" href={`mailto:${SITE.contactEmail}`}>
               <span>&rarr;</span>{SITE.contactEmail}
             </a>
           </p>
-          <p class="small faint">Delivered directly to the engineering operator's inbox. No ticket queues or automated sales bots.</p>
+          <p class="small faint">Northlatch Labs LLC &middot; Wyoming LLC Filing ID <code>{SITE.filingId}</code>. Certificate of Good Standing, signed W-9, and mutual NDA provided upon inquiry.</p>
           <details style="margin-top:16px">
             <summary class="small muted" style="cursor:pointer">Department addresses (Security, Legal, Privacy)</summary>
             <div class="others-mail">
@@ -40,7 +40,7 @@ import { SITE } from '../data/site.ts';
 
       <form class="panel" data-contact novalidate>
         <div class="panel-head">
-          <strong>Project &amp; Sales Inquiry</strong>
+          <strong>Corporate Inquiry &amp; Scoping</strong>
           <span class="live-pill"><i></i>1-business-day SLA</span>
         </div>
         <div class="bd form-grid">
@@ -53,39 +53,33 @@ import { SITE } from '../data/site.ts';
             <input class="input" name="email" type="email" required autocomplete="email" placeholder="alex@company.com">
           </label>
           <label class="field">
-            <span>Solution / Topic *</span>
+            <span>Capability / Topic *</span>
             <select class="input" name="topic" data-topic-select>
-              <option id="topic-sentinel" value="sentinel">Northlatch Sentinel (72h Audit / Continuous Pentesting)</option>
-              <option id="topic-sales" value="sales">Custom Build / General Sales</option>
-              <option id="topic-synappse" value="synappse">Synappse (Team Plan / Self-Hosting)</option>
-              <option id="topic-gridframes" value="gridframes">GridFrames PaaS (Hosting &amp; Custom Plans)</option>
-              <option id="topic-xlaunch" value="xlaunch">Xlaunch (Autonomous Coding Harness)</option>
-              <option id="topic-gateways" value="gateways">AI Gateways &amp; Routers (Commercial License)</option>
-              <option id="topic-kestrel" value="kestrel">Kestrel AI Engine / Kestrel Surgical Pilot</option>
-              <option id="topic-hivex" value="hivex">Hivex (Enterprise Control Plane)</option>
+              <option id="topic-sentinel" value="sentinel">Northlatch Sentinel (72h Audit / Continuous PTaaS)</option>
               <option id="topic-verify" value="verify">ProtocolX Verify (Hosted App / First Report)</option>
-              <option id="topic-draws" value="draws">ProtocolX Draws (Promotions &amp; Custom Campaigns)</option>
-              <option id="topic-weir" value="weir">Weir Social (Creator &amp; Agent Accounts)</option>
-              <option id="topic-names" value="names">SuiNS Brand Names</option>
-              <option id="topic-range" value="range">CTF Security Range (Beta Access)</option>
+              <option id="topic-gateways" value="gateways">AI Gateways &amp; Routers (Commercial License)</option>
+              <option id="topic-hivex" value="hivex">Hivex (Agent Control Plane / Enterprise)</option>
+              <option id="topic-synappse" value="synappse">Synappse (Team Workspace / Self-Hosting)</option>
+              <option id="topic-gridframes" value="gridframes">GridFrames &amp; Private Infrastructure</option>
+              <option id="topic-sales" value="sales">Custom Security / AI Engineering</option>
               <option id="topic-security" value="security disclosure">Security Disclosure</option>
               <option id="topic-press" value="press">Press &amp; Partnerships</option>
             </select>
           </label>
           <label class="field">
-            <span>Company / Project (Optional)</span>
+            <span>Company / Organization (Optional)</span>
             <input class="input" name="company" autocomplete="organization" placeholder="Acme Corp">
           </label>
           <label class="field full">
             <span>How can we help? *</span>
-            <textarea class="input" name="message" maxlength="2000" required placeholder="Tell us what you want to launch, your target timeline, and any technical context..."></textarea>
+            <textarea class="input" name="message" maxlength="2000" required placeholder="Share your target environment, compliance timeline, or architectural requirements..."></textarea>
             <span class="hint" data-char-count>0 / 2,000 characters</span>
           </label>
           <div class="hp-field" aria-hidden="true">
             <label>Company website<input type="text" name="company_alt" tabindex="-1" autocomplete="off"></label>
           </div>
           <div class="full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-            <button class="btn btn-primary" type="submit">Send Inquiry &rarr;</button>
+            <button class="btn btn-primary" type="submit" data-magnetic>Send Inquiry &rarr;</button>
             <span data-form-status class="small faint">Direct response within 1 business day</span>
           </div>
         </div>
@@ -96,24 +90,24 @@ import { SITE } from '../data/site.ts';
   <section class="section">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="cmd">Engagement Process</p>
-        <h2>What happens after you submit.</h2>
+        <p class="cmd" data-scramble>Engagement Process</p>
+        <h2 data-split>What happens after you submit.</h2>
       </div>
       <div class="principles">
         <div class="card" data-reveal>
-          <span class="n">01 / SAME-DAY REVIEW</span>
-          <h3>Read directly by the operator</h3>
-          <p>Every inquiry goes straight to our engineering leadership inbox &mdash; never filtered through outsourced support tiers.</p>
+          <span class="n">01 / ENGINEERING REVIEW</span>
+          <h3>Direct technical evaluation</h3>
+          <p>Every request is reviewed directly by Northlatch Labs engineering &mdash; no outsourced call centers or automated sales scripts.</p>
         </div>
         <div class="card" data-reveal>
-          <span class="n">02 / CLEAR SCOPING</span>
-          <h3>Scope, price &amp; timeline in 24h</h3>
-          <p>Within one business day you receive a practical answer detailing deliverables, fixed pricing, and realistic launch timing.</p>
+          <span class="n">02 / PROCUREMENT &amp; NDA</span>
+          <h3>W-9, Good Standing &amp; Scope in 24h</h3>
+          <p>Receive a concrete technical scope, fixed quote, mutual NDA, IRS W-9, and Rules of Engagement within one business day.</p>
         </div>
         <div class="card" data-reveal>
           <span class="n">03 / HONEST FIT CHECK</span>
-          <h3>No unnecessary custom builds</h3>
-          <p>If one of our self-serve products already solves 100% of your use case, we point you straight to it instead of billing for redundant work.</p>
+          <h3>No redundant custom builds</h3>
+          <p>If our open-source tooling or standard workflow solves your requirement out of the box, we point you directly to it.</p>
         </div>
       </div>
 
@@ -121,18 +115,18 @@ import { SITE } from '../data/site.ts';
         <div class="card" data-reveal>
           <p class="cmd">Helpful Context to Share</p>
           <ul class="gets" style="margin-top:12px">
-            <li>The business outcome you want to achieve &mdash; no formal technical spec required.</li>
-            <li>Your target launch window or deadline.</li>
-            <li>Whether you are evaluating self-serve tiers or need custom integrations.</li>
+            <li>Target domains, repositories, or infrastructure scope you want assessed or deployed.</li>
+            <li>Compliance or launch deadline (e.g., SOC 2 audit window, customer security review, release freeze).</li>
+            <li>Whether you require hosted pods or air-gapped / VPC deployment.</li>
           </ul>
         </div>
         <div class="card" data-reveal>
-          <p class="cmd">Common Requests</p>
+          <p class="cmd">Common Engagements</p>
           <ul class="gets" style="margin-top:12px">
-            <li>72-Hour Exposure Audit, Continuous PTaaS, or Private Appliance with Northlatch Sentinel.</li>
-            <li>First Report or multi-repo rollout for ProtocolX Verify.</li>
-            <li>Commercial licensing for Kestrel AI Engine or AI Gateways &amp; Routers.</li>
-            <li>Managed app hosting on GridFrames PaaS, Synappse team rollouts, or ProtocolX campaigns.</li>
+            <li>Northlatch Sentinel 72-Hour Exposure Audit or Continuous PTaaS coverage.</li>
+            <li>ProtocolX Verify First Report or organization-wide Move CI gate rollout.</li>
+            <li>Commercial licensing for AI Gateways &amp; Routers or Hivex enterprise setup.</li>
+            <li>Isolated hosting on GridFrames PaaS and governed Synappse team workspaces.</li>
           </ul>
         </div>
       </div>

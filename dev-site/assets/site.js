@@ -1,5 +1,5 @@
 /* ==========================================================================
-   0xda7 · Northlatch Labs — interaction engine
+   Northlatch Labs LLC — interaction engine
    No dependencies. Progressive enhancement: every feature degrades cleanly.
    ========================================================================== */
 (function () {
@@ -52,10 +52,10 @@
     var vcf = [
       "BEGIN:VCARD",
       "VERSION:3.0",
-      "N:0xda7;;;;",
-      "FN:0xda7 — Northlatch Labs",
-      "ORG:Northlatch Labs LLC",
-      "TITLE:Founder & Principal Engineer",
+      "N:Northlatch Labs LLC;;;;",
+      "FN:Northlatch Labs LLC",
+      "ORG:Northlatch Labs LLC (Wyoming ID 2026-002064040)",
+      "TITLE:Cybersecurity & Applied AI Engineering",
       "EMAIL;TYPE=WORK:" + EMAIL,
       "URL:https://northlatch.tech",
       "URL:https://projectxprotocol.dev",
@@ -64,12 +64,12 @@
     var url = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
     var a = document.createElement("a");
     a.href = url;
-    a.download = "0xda7-Northlatch-Labs.vcf";
+    a.download = "Northlatch-Labs-LLC.vcf";
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-    toast("Saved 0xda7-Northlatch-Labs.vcf");
+    toast("Saved Northlatch-Labs-LLC.vcf");
   }
 
   /* ------------------------------------------------------------------ */
@@ -195,7 +195,7 @@
     el.innerHTML =
       '<div class="intro-in">' +
         '<svg class="intro-mark" viewBox="0 0 200 200"><path d="M30 30L95 100L30 170"/><path class="acc" d="M170 30L105 100L170 170"/></svg>' +
-        '<div class="intro-meta"><span>0xda7 · Northlatch Labs</span><span class="intro-count">000</span></div>' +
+        '<div class="intro-meta"><span>NL · Northlatch Labs LLC</span><span class="intro-count">000</span></div>' +
       "</div>";
     document.body.appendChild(el);
     var count = $(".intro-count", el);
@@ -663,9 +663,8 @@
   });
 
   var CATS = {
-    ai: "AI Teams, Cloud & Routing",
-    local: "Private On-Device & Clinical AI",
-    social: "Security, Social & Promotions"
+    sec: "Cybersecurity & Verification",
+    infra: "AI Infrastructure & Governance"
   };
   var pd = $("#product-dialog");
   var pdBody = $(".pd-body", pd);
@@ -774,35 +773,35 @@
   var TRACKS = {
     sentinel: {
       title: "Northlatch Sentinel — 72h Audit & PTaaS",
-      body: "Verify domain ownership via DNS TXT and signed Rules of Engagement, then receive verified HTTP PoC receipts, an Executive PDF, SOC 2 / OWASP mapping, SHA-256 verification bundle, and 1 free retest pass within 72 hours (with seamless upgrade to Continuous PTaaS; pricing shared immediately upon inquiry).",
+      body: "Verify domain ownership via DNS TXT and countersigned Rules of Engagement, then receive verified HTTP PoC receipts, Executive PDF, SOC 2 / OWASP mapping, SHA-256 verification bundle, and automated fix retesting.",
       sla: "72-Hour Audit / 1-Day Scope",
       mode: "Quoted upon inquiry",
       cta: "Book Sentinel Audit",
       href: "https://northlatch.tech/contact#topic-sentinel"
     },
-    custom: {
-      title: "Bespoke AI, Cloud or Web3 Build",
-      body: "Work directly with me—no middlemen or bloated agency retainers. Share your business goal in plain language and receive a clear scope, fixed pricing, and delivery schedule within one business day.",
-      sla: "Within 1 Business Day",
-      mode: "Fixed Scope or Retainer",
-      cta: "Request Your Scope",
-      href: "https://northlatch.tech/contact#topic-sales"
-    },
-    kestrel: {
-      title: "Kestrel Licensing or Surgical Pilot",
-      body: "Commercial dual-licensing for Kestrel AI Engine and AI Gateways gives your organization full commercial rights and support—or apply to join the free Kestrel Surgical design-partner pilot.",
-      sla: "Direct Review",
-      mode: "Commercial License / Free Pilot",
-      cta: "Inquire on License / Pilot",
-      href: "https://northlatch.tech/contact#topic-kestrel"
-    },
     verify: {
-      title: "ProtocolX Verify First Report",
-      body: "Receive a turnkey pre-launch verification report and tamper-evident proof bundle for your Sui Move smart contracts, or roll out continuous checks across your repositories. Pricing is shared directly upon inquiry.",
+      title: "ProtocolX Verify First Report & CI",
+      body: "Receive a turnkey pre-launch verification report and tamper-evident SHA-256 proof bundle for your Sui Move smart contracts, or adopt automated CI gates across your engineering repositories.",
       sla: "Turnkey Bundle",
       mode: "Quoted upon inquiry",
-      cta: "Order First Report",
+      cta: "Request First Report",
       href: "https://northlatch.tech/contact#topic-verify"
+    },
+    infra: {
+      title: "AI Gateways, Hivex & Synappse Rollout",
+      body: "Commercial licensing and organizational deployment for our 44-provider / 111-model AI Gateway, Hivex T0–T3 loopback approval plane, and role-governed Synappse workspaces.",
+      sla: "Within 1 Business Day",
+      mode: "Commercial License",
+      cta: "Request Licensing Quote",
+      href: "https://northlatch.tech/contact#topic-gateways"
+    },
+    custom: {
+      title: "Private Appliance & Custom Engineering",
+      body: "Work with Northlatch Labs LLC (Wyoming Filing ID 2026-002064040) for dedicated single-tenant Sentinel pods, VPC appliances, or bespoke verification engineering with mutual NDA and W-9 upfront.",
+      sla: "Within 1 Business Day",
+      mode: "Fixed Scope Quote",
+      cta: "Request Proposal",
+      href: "https://northlatch.tech/contact#topic-sales"
     }
   };
   var trackBtns = $$(".track-opt");
@@ -856,18 +855,17 @@
       run: function () { openProduct(c); }
     });
   });
-  [["Solutions", "#products", "01"], ["Process", "#process", "02"], ["Why Clients Trust Us", "#architecture", "03"], ["Work With Me", "#engage", "04"]]
+  [["Capabilities", "#products", "01"], ["Process", "#process", "02"], ["Governance", "#architecture", "03"], ["Engage", "#engage", "04"]]
     .forEach(function (s) {
       cItems.push({ group: "Sections", title: "Go to " + s[0], meta: s[1], ico: s[2], run: function () { goTo(s[1]); } });
     });
   [
-    { title: "Start a Project", meta: "northlatch.tech/contact", ico: "→", run: function () { visit("https://northlatch.tech/contact"); } },
-    { title: "Copy direct email", meta: EMAIL, ico: "@", run: copyEmail },
-    { title: "Save contact (.vcf)", meta: "0xda7-Northlatch-Labs.vcf", ico: "↓", run: downloadVCard },
+    { title: "Request Scope & NDA", meta: "northlatch.tech/contact", ico: "→", run: function () { visit("https://northlatch.tech/contact"); } },
+    { title: "Copy engineering desk email", meta: EMAIL, ico: "@", run: copyEmail },
+    { title: "Save entity card (.vcf)", meta: "Northlatch-Labs-LLC.vcf", ico: "↓", run: downloadVCard },
     { title: "Toggle light / dark theme", meta: "Ink & Paper", ico: "◐", run: function () { toggleTheme(); } },
-    { title: "Visit company storefront", meta: "northlatch.tech", ico: "↗", run: function () { visit("https://northlatch.tech"); } },
-    { title: "GitHub organization", meta: "github.com/Northlatch-Labs-LLC", ico: "↗", run: function () { visit("https://github.com/Northlatch-Labs-LLC"); } },
-    { title: "Founder GitHub", meta: "github.com/0xda7", ico: "↗", run: function () { visit("https://github.com/0xda7"); } }
+    { title: "Visit corporate storefront", meta: "northlatch.tech", ico: "↗", run: function () { visit("https://northlatch.tech"); } },
+    { title: "Corporate GitHub organization", meta: "github.com/Northlatch-Labs-LLC", ico: "↗", run: function () { visit("https://github.com/Northlatch-Labs-LLC"); } }
   ].forEach(function (a) { a.group = "Actions"; cItems.push(a); });
 
   function selectItem(i, scroll) {

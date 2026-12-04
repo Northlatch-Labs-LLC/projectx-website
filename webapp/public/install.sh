@@ -16,9 +16,9 @@
 #   --force      overwrite an existing workflow file
 #   -h, --help   this text
 #
-# The action itself is free to run in your own CI — see the licence at
+# The action itself is free to run in your own CI — see the license at
 # https://github.com/Northlatch-Labs-LLC/protocolx-verify (BUSL-1.1, production use
-# in your own CI against your own code granted in the licence text).
+# in your own CI against your own code granted in the license text).
 set -euo pipefail
 
 REF="v1"

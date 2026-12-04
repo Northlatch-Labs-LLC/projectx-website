@@ -14,18 +14,12 @@ const FROM = "Northlatch Labs site form <form@projectxprotocol.dev>";
 // name, email, topic, message, plus the honeypot field. Nothing else is read.
 const TOPICS = [
   "sentinel",
-  "sales",
+  "verify",
+  "gateways",
+  "hivex",
   "synappse",
   "gridframes",
-  "xlaunch",
-  "gateways",
-  "kestrel",
-  "hivex",
-  "verify",
-  "weir",
-  "draws",
-  "names",
-  "range",
+  "sales",
   "security disclosure",
   "press",
 ];
