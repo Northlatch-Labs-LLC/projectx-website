@@ -317,4 +317,17 @@ import { SITE } from '../data/site.ts';
       <p class="others">Explore more security &amp; products: <a href="/verify">ProtocolX Verify (CI)</a><a href="/on-chain">Mainnet Proof</a><a href="/contact#topic-sentinel">Book Sentinel Audit</a><a href="/start">Onboarding Guide</a></p>
     </div>
   </section>
+
+  <style>
+    .run .row .d { min-width: 0; overflow-wrap: anywhere; }
+    .run .row .d code,
+    .run .meta code { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
+    @media (max-width: 640px) {
+      .run .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--s2); }
+      .run .row .k { order: 1; }
+      .run .row .pass { order: 2; justify-self: end; }
+      .run .row .d { order: 3; grid-column: 1 / -1; min-width: 0; width: 100%; overflow-wrap: anywhere; }
+      .run .meta div { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
 </Layout>

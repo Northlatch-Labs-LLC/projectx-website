@@ -920,12 +920,19 @@ html[data-theme="light"] .theme-toggle .i-moon { display: none; }
 .run .row { display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; }
 .run .row .k { color: var(--text-faint); font-family: var(--mono); font-size: .78rem; }
 .run .row .d { color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; }
-.run .row .d code { overflow-wrap: anywhere; word-break: break-all; }
+.run .row .d code { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
 .run .row .pass { font-family: var(--mono); font-size: .78rem; font-weight: 700; }
 .run .meta { border-top: 1px solid var(--line); padding: var(--s4) var(--s5); display: grid; gap: var(--s2); font: 400 .78rem/1.5 var(--mono); }
 .run .meta div { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: var(--s3); }
 .run .meta span:first-child { color: var(--text-faint); }
-.run .meta code { word-break: break-all; }
+.run .meta code { overflow-wrap: anywhere; word-break: break-all; }
+@media (max-width: 640px) {
+  .run .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--s2); }
+  .run .row .k { order: 1; }
+  .run .row .pass { order: 2; justify-self: end; }
+  .run .row .d { order: 3; grid-column: 1 / -1; min-width: 0; width: 100%; overflow-wrap: anywhere; }
+  .run .meta div { grid-template-columns: 1fr; gap: 2px; }
+}
 .note-mono { margin-top: var(--s3); color: var(--text-faint); font-size: .8125rem; }
 
 .gates-fig { margin: 0; }
