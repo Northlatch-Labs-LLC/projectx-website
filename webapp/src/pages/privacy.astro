@@ -25,7 +25,7 @@ import Layout from '../layouts/Layout.astro';
 
         <div class="doc-section">
           <h2>Contact Form Processing</h2>
-          <p>The inquiry form on <a href="/contact" class="accent">/contact</a> posts directly to this site's first-party endpoint (<code>/api/contact.js</code>). Your name, email, topic, optional company, and message are validated on our server and delivered as a single email to <code>hello@projectxprotocol.dev</code> through Resend, our transactional email processor. Messages are stored by Resend as email and nowhere else; this website keeps no form database. The hidden honeypot field is checked solely on the server for spam prevention and never transmitted.</p>
+          <p>The inquiry form on <a href="/contact" class="accent">/contact</a> posts directly to this site's first-party endpoint (<code>/api/contact.js</code>). Your name, email, topic, optional company, and message are validated on our server and delivered as a single email to <code>hello@projectxprotocol.dev</code> through Resend, our transactional email processor. Messages are stored by Resend as email and nowhere else; this website keeps no form database. The hidden honeypot field is checked solely on the server for spam prevention and never transmitted. Submissions carry a short-lived challenge token this site signs at request time (valid for fifteen minutes and bound to the requester's IP address) to blunt scripted spam, and an automated browser bot check may run before delivery when that protection is enabled.</p>
         </div>
 
         <div class="doc-section">

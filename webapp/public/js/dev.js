@@ -86,12 +86,65 @@
 
   /* ---------------------------------------------------------- contact */
   var FORM = "/api/contact";
+  var CHALLENGE = "/api/contact/challenge";
+  /* The server accepts a challenge for 15 minutes; refresh at 10 so a form
+     left open is still covered at submit time. */
+  var CHALLENGE_REFRESH_MS = 10 * 60 * 1000;
   function contact() {
     var f = $("[data-contact]"); if (!f) return;
     var btn = $("button[type=submit]", f), msg = $("[data-form-status]", f);
     var select = $("[data-topic-select]", f);
     var ta = $("textarea[name='message']", f);
     var counter = $("[data-char-count]", f);
+
+    /* The signed challenge every POST must carry, fetched from the first-party
+       endpoint and refreshed before it can expire. The response also carries
+       the optional Turnstile site key: absent (the default) means no widget is
+       ever loaded or rendered; present means the operator enabled the bot
+       check and the page arms it. */
+    var challenge = null, turnstileWidget = null;
+    function armTurnstile(siteKey) {
+      if (turnstileWidget !== null || $("[data-turnstile]", f)) return;
+      var holder = el("div", "full");
+      holder.setAttribute("data-turnstile", "");
+      var submitRow = btn.parentNode;
+      if (submitRow && submitRow.parentNode) submitRow.parentNode.insertBefore(holder, submitRow);
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      s.async = true;
+      s.onerror = function () {
+        /* CSP or network refused the widget script; leave the form working and
+           let the server's own verdict (if the check is enforced) speak. */
+        holder.parentNode.removeChild(holder);
+      };
+      document.head.appendChild(s);
+      (function poll(n) {
+        if (window.turnstile && window.turnstile.render && holder.parentNode) {
+          turnstileWidget = window.turnstile.render(holder, { sitekey: siteKey, theme: "dark" });
+        } else if (!holder.parentNode) {
+          return; /* script failed; nothing to arm */
+        } else if (n > 100) {
+          holder.parentNode.removeChild(holder);
+        } else {
+          setTimeout(function () { poll(n + 1); }, 100);
+        }
+      })(0);
+    }
+    function fetchChallenge() {
+      return fetch(CHALLENGE, { headers: { "Accept": "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.challengeToken && j.issuedAtMs) {
+            challenge = { token: j.challengeToken, issuedAtMs: j.issuedAtMs, at: Date.now() };
+            if (j.turnstileSiteKey) armTurnstile(j.turnstileSiteKey);
+            return challenge;
+          }
+          challenge = null;
+          return null;
+        })
+        .catch(function () { challenge = null; return null; });
+    }
+    fetchChallenge();
 
     /* Pre-select topic from ?topic=... query parameter or #topic-... hash */
     function syncTopic() {
@@ -130,19 +183,28 @@
       data.delete("company_alt");
       var body = new URLSearchParams();
       data.forEach(function (v, k) { body.append(k, String(v)); });
-      btn.disabled = true; btn.textContent = "Sending\u2026"; msg.textContent = "";
-      fetch(FORM, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(body))
-      })
-        .then(function (r) {
-          return r.text().then(function (t) {
-            var j = {};
-            try { j = JSON.parse(t); } catch (x) { /* not JSON */ }
-            return { r: r, j: j };
-          });
+      var stale = !challenge || (Date.now() - challenge.at) > CHALLENGE_REFRESH_MS;
+      (stale ? fetchChallenge() : Promise.resolve(challenge)).then(function (ch) {
+        btn.disabled = true; btn.textContent = "Sending\u2026"; msg.textContent = "";
+        var payload = Object.fromEntries(body);
+        if (ch) { payload.challengeToken = ch.token; payload.issuedAtMs = ch.issuedAtMs; }
+        if (turnstileWidget !== null && window.turnstile) {
+          var tok = window.turnstile.getResponse(turnstileWidget);
+          if (tok) payload.turnstileToken = tok;
+        }
+        return fetch(FORM, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         })
+          .then(function (r) {
+            return r.text().then(function (t) {
+              var j = {};
+              try { j = JSON.parse(t); } catch (x) { /* not JSON */ }
+              return { r: r, j: j };
+            });
+          });
+      })
         .then(function (x) {
           if (x.r.ok && x.j && x.j.ok) {
             f.reset();
