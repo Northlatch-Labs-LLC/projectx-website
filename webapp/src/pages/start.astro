@@ -88,7 +88,7 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
           <h3 class="pcard-title">ProtocolX Verify</h3>
           <p class="pcard-summary">Add 5 automated security gates to every pull request for Sui Move packages and export a SHA-256 evidence bundle.</p>
           <ul class="pcard-list">
-            <li>Add <code>uses: Northlatch-Labs-LLC/protocolx-verify@v1</code> to your GitHub workflow.</li>
+            <li>Add <code>uses: Northlatch-Labs-LLC/protocolx-verify@v1</code> to your GitHub workflow &mdash; <code>@v1</code> is the protected release alias; pin the full commit SHA for supply-chain hardening.</li>
             <li>Push a PR to generate your first <code>bundle.json</code> evidence artifact.</li>
             <li>Contact us for Hosted App managed runners or a turnkey First Report.</li>
           </ul>
@@ -206,6 +206,7 @@ import { SITE, ONBOARDING_PATHS } from '../data/site.ts';
             <svg><use href="#i-copy"/></svg><span data-copy-label>copy</span>
           </button>
         </div>
+        <p class="small faint">Hardening: <code>@v1</code> is a protected release alias; pin the immutable commit instead &mdash; <code>uses: Northlatch-Labs-LLC/protocolx-verify@&lt;full-sha&gt;</code> (the installer&rsquo;s <code>--check</code> resolves it).</p>
         <span class="lbl">ProtocolX Verify &middot; Inspect Installer (--check writes nothing)</span>
         <div class="cline">
           <span class="p">$</span>
