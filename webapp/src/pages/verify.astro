@@ -218,6 +218,7 @@ import { SITE } from '../data/site.ts';
         <div class="startcmds" style="margin-top:20px">
           <span class="lbl">1 &middot; Add one step to GitHub Actions</span>
           <div class="cline"><span class="p">$</span><code>uses: Northlatch-Labs-LLC/protocolx-verify@v1</code><button class="copy" type="button" data-copy="uses: Northlatch-Labs-LLC/protocolx-verify@v1" aria-label="Copy workflow step"><svg><use href="#i-copy"/></svg><span data-copy-label>copy</span></button></div>
+          <p class="small faint">Hardening: <code>@v1</code> is a protected release alias; pin the immutable commit instead &mdash; <code>uses: Northlatch-Labs-LLC/protocolx-verify@&lt;full-sha&gt;</code> (the installer&rsquo;s <code>--check</code> resolves it).</p>
 
           <span class="lbl">2 &middot; Or scaffold with the verified installer</span>
           <div class="cline"><span class="p">$</span><code>curl -sSL {SITE.origin}/install.sh -o install.sh &amp;&amp; bash install.sh</code><button class="copy" type="button" data-copy={`curl -sSL ${SITE.origin}/install.sh -o install.sh && bash install.sh`} aria-label="Copy command"><svg><use href="#i-copy"/></svg><span data-copy-label>copy</span></button></div>

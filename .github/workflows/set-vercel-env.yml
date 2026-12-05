@@ -3,6 +3,17 @@
 # Push runtime configuration into Vercel, from the one place that already holds the deploy token.
 # The values are repository secrets, the token that writes them is a repository secret, and
 # nothing is ever committed or echoed. Manual dispatch only.
+#
+# RESEND_API_KEY is required: api/contact.js reads it by that exact name, and
+# without it the contact endpoint answers 503. (It shipped here as
+# BREVO_API_KEY once — a name the code never read, which is why the mismatch
+# must not come back.)
+#
+# TURNSTILE_SECRET_KEY and TURNSTILE_SITE_KEY are optional, and they are a
+# pair: api/contact.js enforces the captcha only when TURNSTILE_SECRET_KEY is
+# set, and /api/contact/challenge exposes TURNSTILE_SITE_KEY to the page only
+# when it is set. Leave the secrets unset and the captcha stays off — the form
+# still works on the signed challenge alone. No values are invented here.
 name: Set Vercel env
 
 on:
@@ -22,19 +33,20 @@ jobs:
   set:
     runs-on: ubuntu-latest
     steps:
-      - name: Write the signup-capture configuration
+      - name: Write the contact-form configuration
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
           TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
           api="https://api.vercel.com/v10/projects/${VERCEL_PROJECT_ID}/env?teamId=${VERCEL_ORG_ID}&upsert=true"
-          for name in BREVO_API_KEY; do
-            value="${!name}"
-            if [ -z "$value" ]; then echo "::error::$name is empty — refusing to write a blank secret"; exit 1; fi
+          write_env() {
+            name="$1"; value="$2"
             code=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST "$api" \
               -H "Authorization: Bearer ${VERCEL_TOKEN}" \
               -H 'Content-Type: application/json' \
@@ -44,4 +56,17 @@ jobs:
               echo "::error::$name failed with HTTP $code"; jq -r '.error.message // .' /tmp/resp.json; exit 1
             fi
             echo "$name → set for $TARGET"
+          }
+          # Required: the mail transport key the contact function reads.
+          for name in RESEND_API_KEY; do
+            value="${!name}"
+            if [ -z "$value" ]; then echo "::error::$name is empty — refusing to write a blank secret"; exit 1; fi
+            write_env "$name" "$value"
+          done
+          # Optional: the Turnstile pair. An empty secret means "captcha
+          # disabled"; skip it instead of writing a blank.
+          for name in TURNSTILE_SECRET_KEY TURNSTILE_SITE_KEY; do
+            value="${!name}"
+            if [ -z "$value" ]; then echo "$name is empty — leaving unset (captcha stays disabled)"; continue; fi
+            write_env "$name" "$value"
           done
